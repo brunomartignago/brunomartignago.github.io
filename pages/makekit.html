@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DDS v3 Make Kit — Bruno Martignago</title>
-  <meta name="description" content="How a study on accessibility guidance led to rebuilding the Dell Design System's Figma Make Kit: verified against the live system, organized in tiers, and routed so every session loads only what its brief needs." />
+  <title>DDS Make Kit 3.0 — Bruno Martignago</title>
+  <meta name="description" content="Three versions of the Dell Design System's Figma Make Kit: why the first one failed quietly, what V2 bet on, and how Version 3.0 resolves every component in light or dark, default or AI, brand or neutral, without guessing." />
 
   <link rel="icon" href="../favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
@@ -40,9 +40,9 @@
     <div class="header-inner">
       <a href="../index.html" class="brand">
         <img src="../assets/images/logo.png" alt="Bruno Martignago logo" class="brand-icon" width="69" height="77" />
-        <span class="crumb">Bruno Martignago <span>/ DDS v3 Make Kit</span></span>
+        <span class="crumb">Bruno Martignago <span>/ DDS Make Kit 3.0</span></span>
       </a>
-      <span class="header-meta" data-read-left>8 min read</span>
+      <span class="header-meta" data-read-left>15 min read</span>
     </div>
     <div class="header-progress" aria-hidden="true"></div>
   </header>
@@ -52,17 +52,17 @@
     <section class="cover">
       <div class="cover-text">
         <p class="eyebrow rise" style="--d:0ms"><b>Case file 03</b> · Design systems · AI tooling</p>
-        <h1 class="case-title rise" style="--d:80ms">A Make Kit that knows what's real, and <mark>reads only what it needs.</mark></h1>
-        <p class="lede rise" style="--d:200ms">Figma Make turns a written prompt into a working prototype. To build with Dell's own design system instead of generic parts, it reads a set of guidelines called a Make Kit. This is how I rebuilt that kit after a study showed where the first version was failing, and how its new structure makes every generation cheaper and more trustworthy.</p>
+        <h1 class="case-title rise" style="--d:80ms">A Make Kit that resolves <mark>every component, in every mode.</mark></h1>
+        <p class="lede rise" style="--d:200ms">Figma Make turns a written prompt into a working prototype. To build with Dell's own design system, it reads a set of guidelines called a Make Kit. This is the story of three versions of that kit: why the first one failed quietly, what V2 bet on, and how those bets grew into Version 3.0, a kit that can resolve any DDS component in light or dark, in its default or AI variant, and in brand or neutral color, without guessing.</p>
       </div>
 
       <aside class="index-card" data-reveal="lift" aria-label="Project facts">
         <h2>Index card</h2>
         <dl>
-          <dt>Role</dt><dd>Researcher &amp; designer</dd>
+          <dt>Role</dt><dd>Lead AI Designer</dd>
           <dt>System</dt><dd>Dell Design System (DDS) v3, in Figma Make</dd>
-          <dt>Scope</dt><dd>50 components · 69 guideline files · 5 tiers</dd>
-          <dt>Study</dt><dd>4 designers · 8 builds · 2 kits</dd>
+          <dt>Kit</dt><dd>Version 3.0</dd>
+          <dt>Partner</dt><dd>Sasha Souza</dd>
           <dt>Adoption</dt><dd>Every designer at Dell</dd>
           <dt>Methods</dt>
           <dd>
@@ -72,24 +72,25 @@
               <span class="jtag jtag--green">Code review</span>
             </span>
           </dd>
-          <dt>Read</dt><dd><span data-read-time>~9 min</span> · 10 entries</dd>
+          <dt>Read</dt><dd><span data-read-time>~15 min</span> · 11 entries</dd>
         </dl>
       </aside>
 
       <figure class="fig fig--taped cover-fig rv">
-        <div class="frame mk-router" id="case-hero-media" data-vt-hero role="img" aria-label="Excerpt of ROUTER.md, a table with three columns: if the brief mentions, load, and also loads (required). Modal, dialog, confirmation popup or are you sure loads modal.md, plus modal-composition.md and dialogs-and-overlays.md. Radio group, choose one of or single-select options loads radio-button.md, plus forms-and-inputs.md and fieldset.md. Progress tracker, multi-step status trail or step 2 of 4 loads progress-tracker.md, plus feedback-states.md. Side nav, navigation rail or app sidebar loads sidenav.md, plus sidenav-composition.md, navigation.md and component-patterns.md.">
-          <div class="mk-router-file" aria-hidden="true"><span>guidelines/ROUTER.md</span><span>excerpt</span></div>
-          <table aria-hidden="true">
-            <thead><tr><th>If the brief mentions…</th><th>Load</th><th>Also loads (required)</th></tr></thead>
-            <tbody>
-              <tr><td><b>modal</b>, dialog, confirmation popup, "are you sure"</td><td>modal.md</td><td>modal-composition.md, dialogs-and-overlays.md</td></tr>
-              <tr><td><b>radio group</b>, "choose one of", single-select options</td><td>radio-button.md</td><td>forms-and-inputs.md, fieldset.md</td></tr>
-              <tr><td><b>progress tracker</b>, multi-step status trail, "step 2 of 4"</td><td>progress-tracker.md</td><td>feedback-states.md</td></tr>
-              <tr><td><b>side nav</b>, navigation rail, app sidebar</td><td>sidenav.md</td><td>sidenav-composition.md, navigation.md, component-patterns.md</td></tr>
-            </tbody>
-          </table>
+        <div class="frame mk-cells" id="case-hero-media" data-vt-hero role="img" aria-label="One line of code, four results. DDSCheckbox, checked, in four cells: brand in light theme fills with blue 0672CB, brand in dark fills with a brighter blue 1282D6, neutral in light fills with dark slate 293B4D, neutral in dark fills with light slate A4B8CD. The token is the same in both themes; the theme comes from the page.">
+          <div class="mk-cells-code" aria-hidden="true"><span>&lt;DDSCheckbox /&gt;</span><span class="or">or</span><span>&lt;DDSCheckbox color="neutral" /&gt;</span></div>
+          <div class="mk-cells-grid" aria-hidden="true">
+            <span></span><span class="h">Light</span><span class="h">Dark</span>
+            <span class="r">Brand</span>
+            <span class="mk-cell is-light"><i class="mk-cb" style="--f:#0672CB;--k:#FFFFFF"></i><b>#0672CB</b><small>blue/60</small></span>
+            <span class="mk-cell is-dark"><i class="mk-cb" style="--f:#1282D6;--k:#0A0E14"></i><b>#1282D6</b><small>blue/50</small></span>
+            <span class="r">Neutral</span>
+            <span class="mk-cell is-light"><i class="mk-cb" style="--f:#293B4D;--k:#FFFFFF"></i><b>#293B4D</b><small>slate/60</small></span>
+            <span class="mk-cell is-dark"><i class="mk-cb" style="--f:#A4B8CD;--k:#0A0E14"></i><b>#A4B8CD</b><small>slate/30</small></span>
+          </div>
+          <p class="mk-cells-foot" aria-hidden="true">Same token in both themes · the theme comes from the page</p>
         </div>
-        <figcaption><b>Fig. 01</b><span>The front door of the new kit: phrases in a brief decide which files load, and what they require.</span></figcaption>
+        <figcaption><b>Fig. 01</b><span>One line of code, four correct results. Version 3.0 is built so Make never has to pick these colors itself.</span></figcaption>
       </figure>
     </section>
 
@@ -100,15 +101,16 @@
           <summary>Contents</summary>
           <ol>
             <li><a href="#e1"><span>01</span>Context</a></li>
-            <li><a href="#e2"><span>02</span>Confident, but wrong</a></li>
-            <li><a href="#e3"><span>03</span>The study</a></li>
-            <li><a href="#e4"><span>04</span>What the code said</a></li>
-            <li><a href="#e5"><span>05</span>Back to the source</a></li>
-            <li><a href="#e6"><span>06</span>One kit, five tiers</a></li>
-            <li><a href="#e7"><span>07</span>Load only what's needed</a></li>
-            <li><a href="#e8"><span>08</span>The closed set</a></li>
-            <li><a href="#e9"><span>09</span>Nine sections</a></li>
-            <li><a href="#e10"><span>10</span>What's next</a></li>
+            <li><a href="#e2"><span>02</span>The first kit</a></li>
+            <li><a href="#e3"><span>03</span>V2 and its limits</a></li>
+            <li><a href="#e4"><span>04</span>Four axes</a></li>
+            <li><a href="#e5"><span>05</span>Where color comes from</a></li>
+            <li><a href="#e6"><span>06</span>Light and dark</a></li>
+            <li><a href="#e7"><span>07</span>Neutral</a></li>
+            <li><a href="#e8"><span>08</span>The AI variant</a></li>
+            <li><a href="#e9"><span>09</span>The router</a></li>
+            <li><a href="#e10"><span>10</span>Components and patterns</a></li>
+            <li><a href="#e11"><span>11</span>What designers get</a></li>
           </ol>
         </details>
       </nav>
@@ -134,6 +136,7 @@
               </article>
 
               <p class="rv">Those guidelines decide whether a prototype only looks like a Dell product or is built like one. When they're right, designers explore ideas with the real components, the real accessibility behavior and the real tokens, and what they make is close to what engineering can ship. When they're wrong, Make doesn't hesitate. It fills the gaps with things that sound right. <mark class="hl">When the kit is wrong, Make is wrong with total confidence.</mark></p>
+              <p class="rv">This kit has had three versions. Each one was built to fix what the previous one couldn't see.</p>
             </div>
             <aside class="mnote mnote--peach rv">
               <span class="k">Tokens</span>
@@ -146,17 +149,8 @@
         <section class="entry" id="e2" aria-labelledby="e2-title">
           <div class="row">
             <div class="main">
-              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">02</span><div><small>Entry 02 · The problem</small><h2 id="e2-title">Confident, but wrong</h2></div></header>
-              <p class="rv">The first DDS Make Kit got designers building with the system in Figma Make. But it had been written partly from memory and from an older reference copy, and over time <mark class="hl">it drifted from what DDS v3 actually ships.</mark> Designers felt it as a pattern: ask for a screen, and Make would come back with a component using a setting that doesn't exist, or a hand-built imitation of a component that was there all along.</p>
-              <p class="rv">Four examples, checked against the live system:</p>
-              <ul class="rv">
-                <li><code>DDSButton</code> was missing an entire <code>kind</code> value (<code>minimal</code>) and had the wrong default size.</li>
-                <li><code>DDSModal</code> documented three props that don't exist in v3.</li>
-                <li><code>DDSProgressTracker</code>, a real, fully built component, wasn't documented anywhere.</li>
-                <li><code>DDSSidenav</code> was consistently guessed as <code>DDSSideNav</code>, because the correct casing was never written down.</li>
-              </ul>
-              <p class="rv">The structure didn't help either. The first kit was one entry file with a fixed reading list, plus a folder of component pages to open by exact path. There was no map of what existed, and nothing said which guidance belonged with which component.</p>
-              <p class="rv">None of this was anyone's fault. It's what happens when documentation gets copied forward instead of re-checked.</p>
+              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">02</span><div><small>Entry 02 · The first kit</small><h2 id="e2-title">Confident, but wrong</h2></div></header>
+              <p class="rv">The first DDS Make Kit got designers building with the system in Figma Make. But it had been written partly from memory and from an older reference copy, and <mark class="hl">it drifted from what DDS v3 actually ships.</mark> Make would come back with a setting that doesn't exist, or a hand-built imitation of a component that was there all along.</p>
             </div>
           </div>
 
@@ -177,25 +171,14 @@
               <figcaption><b>Fig. 02</b><span>Four of the claims the first kit made, checked against the live DDS v3 source.</span></figcaption>
             </figure>
           </div>
-        </section>
 
-        <!-- 03 -->
-        <section class="entry" id="e3" aria-labelledby="e3-title">
           <div class="row">
             <div class="main">
-              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">03</span><div><small>Entry 03 · Method</small><h2 id="e3-title">The study</h2></div></header>
-              <p class="rv">I designed and ran a study before rewriting anything, because I wanted to know what the guidance was actually doing. So we asked a narrower question: <mark class="hl">does built-in accessibility guidance change what gets built?</mark></p>
-
-              <div class="specimen specimen--peach" data-reveal="lift">
-                <header><h3>Same brief, two kits</h3><span>4 designers · 8 builds</span></header>
-                <p class="specimen-text">Four designers built the same brief twice, an internal “Device Support Request” tool: a request form, its validation-error state and a confirmation modal, plus a status screen as a stretch goal. One build used the full kit. The other used an identical copy with the accessibility guidance removed. Only the kit changed between rounds.</p>
-              </div>
-
-              <p class="rv">To separate the kit from “people get better on their second try”, the order was mixed: three designers built with the reduced kit first, one with the full kit first. Then we read all eight builds line by line and compared the code with what the designers said in a group interview.</p>
+              <p class="rv">Before rewriting anything, I ran a study. Four designers built the same brief twice, once with the full kit and once with a copy that had its accessibility guidance removed. The order was mixed, so a kit effect couldn't hide behind “people get better on the second try”. Then we read all eight builds line by line.</p>
             </div>
-            <aside class="mnote mnote--peach rv">
-              <span class="k">The brief</span>
-              <p>One screen or state per prompt, stay inside Make, no hand-fixing in Figma Design. Being blocked counted as a finding.</p>
+            <aside class="mnote mnote--blue rv">
+              <span class="k">Small sample</span>
+              <p>4 designers, 8 builds, static code review. We treated every finding as a lead, not a law.</p>
             </aside>
           </div>
 
@@ -214,26 +197,11 @@
               <figcaption><b>Fig. 03</b><span>The order was mixed so a kit effect couldn't hide behind “people get better on the second try”.</span></figcaption>
             </figure>
           </div>
-        </section>
 
-        <!-- 04 -->
-        <section class="entry" id="e4" aria-labelledby="e4-title">
           <div class="row">
             <div class="main">
-              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">04</span><div><small>Entry 04 · Finding</small><h2 id="e4-title">What the code said</h2></div></header>
-              <p class="rv">The headline finding was a caution, not a win. Across the accessibility patterns we could check in code (labels, errors linked to their fields, heading structure, dialog semantics), <mark class="hl">the full kit's builds were not more accessible than the reduced kit's.</mark></p>
-              <p class="rv">The one difference that held up went the other way. For the two required groups of options on the form, the reduced kit's builds used the real <code>DDSFieldset</code> and <code>DDSLegend</code> components in 3 of 4 builds. The full kit's builds did it in 1 of 4.</p>
-              <p class="rv">Feelings and code also diverged. The group felt the full kit was more accessible and consistent. The code mostly didn't agree. Some problems showed up in all eight builds, whichever kit was used:</p>
-              <ul class="rv">
-                <li>every build invented the same undocumented sub-parts for the modal and the side navigation;</li>
-                <li>every build invented plausible but non-existent <code>--dds-*</code> tokens;</li>
-                <li>most builds hand-rolled a progress trail, because the real component was undocumented.</li>
-              </ul>
+              <p class="rv">The full kit's builds weren't more accessible. Some problems showed up in every build, whichever kit was used: invented sub-parts for the modal and the side navigation, invented <code>--dds-*</code> tokens that sounded right, and hand-rolled progress trails, because the real component was undocumented.</p>
             </div>
-            <aside class="mnote mnote--blue rv">
-              <span class="k">Small sample</span>
-              <p>4 designers, 8 builds, static code review. We treated every finding as a lead, not a law.</p>
-            </aside>
           </div>
 
           <div class="row">
@@ -264,10 +232,156 @@
 
           <div class="row">
             <div class="main">
-              <p class="rv">That changed the plan.</p>
+              <p class="rv">That decided what V2 had to be.</p>
               <blockquote class="pull rv"><p>More guidance wasn't the lever. Structure and truth were.</p></blockquote>
               <p class="rv">The right file at the right moment, and nothing in it that isn't real.</p>
             </div>
+          </div>
+        </section>
+
+        <!-- 03 -->
+        <section class="entry" id="e3" aria-labelledby="e3-title">
+          <div class="row">
+            <div class="main">
+              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">03</span><div><small>Entry 03 · V2</small><h2 id="e3-title">Three bets, and where they stopped</h2></div></header>
+              <p class="rv">V2 was a rebuild from the live source, organized around three bets.</p>
+
+              <div class="specimen specimen--peach" data-reveal="lift">
+                <header><h3>V2's three bets</h3><span>the rebuild after the study</span></header>
+                <dl>
+                  <dt>A router</dt><dd><code>ROUTER.md</code> matched phrases in the brief to files, and every file declared its tier and what it required. Make loaded only what the task needed.</dd>
+                  <dt>A closed list</dt><dd><code>manifests/components.json</code> listed every component that exists. If a name wasn't there, it didn't exist.</dd>
+                  <dt>One shape</dt><dd>Every component file used the same nine sections, so the model always knew where to look.</dd>
+                </dl>
+              </div>
+
+              <p class="rv">All three worked. Where V2 struggled was variation. Designers kept running into the same wall: they couldn't describe when to use the AI style, dark or Neutral without Make taking guesses, and <mark class="hl">the guesses came back as mixed designs</mark>: an AI gradient on a regular action, a dark card with light-theme text, neutral and brand controls side by side in one form.</p>
+              <p class="rv">V2 had a folder called <code>skills/</code> for “rare, situational guidance”: AI mode, dark mode, carousels. In practice, those weren't rare at all. Every screen has a theme. More and more screens had an AI area. And after V2, DDS added something new: a Neutral option that swaps the bright brand blue for slate, so content-heavy pages don't fill up with blue primary elements and are easier on the eyes. Each arrived as its own document, written as its own world:</p>
+              <ul class="rv">
+                <li><b>AI mode</b> was a light-only mode, with a class that switched a whole region into AI styling.</li>
+                <li><b>Dark mode</b> was a set of notes on top of a color reference written for light.</li>
+                <li><b>Neutral</b>, when it arrived, was treated as a third variant.</li>
+              </ul>
+              <p class="rv">Ask for something real, like “a dark settings page with neutral controls and an AI summary”, and the kit had no answer. Each document was correct on its own, but nothing said how they combined. So Make combined them however it liked.</p>
+              <p class="rv">The manifest had the same problem one level down. It knew which components existed, but not which tokens or icons did. Tokens were where every build in the study had invented things.</p>
+              <p class="rv">Version 3.0 started from that gap. Sasha Souza and I didn't add a fourth or fifth document. <mark class="hl">We went back and asked what a component's appearance actually depends on.</mark></p>
+            </div>
+            <aside class="mnote mnote--peach rv">
+              <span class="k">Nothing thrown away</span>
+              <p>Every structure in 3.0 is a V2 decision taken further.</p>
+            </aside>
+          </div>
+
+          <div class="row">
+            <figure class="fig wide rv" id="cf-evo">
+              <div class="frame cf mk-e">
+                <div class="cf-bar"><span class="cf-label">Fig. 05 — From V2 to Version 3.0</span></div>
+                <ol class="cf-stage mk-e-list">
+                  <li class="mk-e-row">
+                    <div class="mk-e-v2"><small>V2</small><b><code>skills/</code>: AI mode, dark mode</b><span>Separate documents, each its own world. Neutral filed as a third variant.</span></div>
+                    <span class="mk-e-arrow" aria-hidden="true">→</span>
+                    <div class="mk-e-v3"><small>3.0</small><b>Four independent axes</b><span>Theme × variant × color × state, combined freely, never inferred from each other.</span></div>
+                    <a class="mk-e-go" href="#e4">Entry 04</a>
+                  </li>
+                  <li class="mk-e-row">
+                    <div class="mk-e-v2"><small>V2</small><b>A manifest of components</b><span>A closed list for component names only.</span></div>
+                    <span class="mk-e-arrow" aria-hidden="true">→</span>
+                    <div class="mk-e-v3"><small>3.0</small><b>Closed lists for tokens and icons too</b><span>Every token carries a status that says whether Make may use it.</span></div>
+                    <a class="mk-e-go" href="#e5">Entry 05</a>
+                  </li>
+                  <li class="mk-e-row">
+                    <div class="mk-e-v2"><small>V2</small><b>Dark mode as a skill</b><span>Notes on top of a light color reference.</span></div>
+                    <span class="mk-e-arrow" aria-hidden="true">→</span>
+                    <div class="mk-e-v3"><small>3.0</small><b>Theme as a token mode</b><span>Follows the OS, scopes to a page, section or one component, and nests.</span></div>
+                    <a class="mk-e-go" href="#e6">Entry 06</a>
+                  </li>
+                  <li class="mk-e-row">
+                    <div class="mk-e-v2"><small>V2</small><b>A router with tiers</b><span>Phrases in the brief load files and their dependencies.</span></div>
+                    <span class="mk-e-arrow" aria-hidden="true">→</span>
+                    <div class="mk-e-v3"><small>3.0</small><b>A router for the whole session</b><span>A fixed reading order, rows by intent, accessibility on every doc, self-checks at the end.</span></div>
+                    <a class="mk-e-go" href="#e9">Entry 09</a>
+                  </li>
+                  <li class="mk-e-row">
+                    <div class="mk-e-v2"><small>V2</small><b>Nine sections per component</b><span>One shape for every file.</span></div>
+                    <span class="mk-e-arrow" aria-hidden="true">→</span>
+                    <div class="mk-e-v3"><small>3.0</small><b>A schema per kind of document</b><span>A Variants matrix first, Figma ↔ code tables, and patterns with slots.</span></div>
+                    <a class="mk-e-go" href="#e10">Entry 10</a>
+                  </li>
+                </ol>
+              </div>
+              <figcaption><b>Fig. 05</b><span>Each V2 decision and what it became. Follow a row to the entry that explains it.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 04 -->
+        <section class="entry" id="e4" aria-labelledby="e4-title">
+          <div class="row">
+            <div class="main">
+              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">04</span><div><small>Entry 04 · The model</small><h2 id="e4-title">One component, four axes</h2></div></header>
+              <p class="rv">The answer became the file Make reads before anything about color: <code>foundations/resolution-model.md</code>. Every DDS component's appearance is described by <mark class="hl">four independent axes</mark>, plus its appearance props, like size and kind:</p>
+
+              <div class="specimen specimen--peach" data-reveal="lift">
+                <header><h3>The four axes</h3><span>foundations/resolution-model.md</span></header>
+                <dl>
+                  <dt>Theme</dt><dd>Light or dark. It changes every color of every component. It belongs to the page or a section, never to the component. With no class, it follows the OS.</dd>
+                  <dt>Variant</dt><dd>Default or AI. It picks the visual system, and it's set per component with <code>variant="ai"</code>.</dd>
+                  <dt>Color</dt><dd>Brand or neutral. Neutral replaces the brand accent with slate, inside either theme, on the components that have it.</dd>
+                  <dt>State</dt><dd>Rest, hover, pressed, focus, inactive, plus selected or error where they exist. The user and the runtime set it.</dd>
+                </dl>
+              </div>
+
+              <p class="rv">Two reframings got us here, and both were arguments, not edits.</p>
+              <p class="rv"><b>AI stopped being a mode.</b> A mode is something a page is in. But AI in DDS isn't a place. It's a trust signal on specific things: a summary, a chat, a “Summarize with AI” button. It sits <em>on</em> a page that already has a theme. Once AI became a variant, AI on dark stopped being a contradiction and became a cell to fill in. There's no AI class and no AI theme.</p>
+              <p class="rv"><b>Neutral stopped being a variant.</b> We first modeled Neutral as a third visual system, next to default and AI. It isn't. It's a color choice <em>inside</em> a theme: a neutral checkbox exists in light and in dark. So Neutral moved to its own axis, color, and its variant folder was deleted. The DDS team then made two decisions that shaped the rules: Neutral is opt-in, and it stays out of AI areas.</p>
+              <p class="rv">The rule that holds it together opens the foundation rules:</p>
+              <blockquote class="pull rv"><p>Axes are independent. Changing one never changes another.</p></blockquote>
+              <p class="rv">Dark doesn't imply Neutral, Neutral doesn't imply light, and AI doesn't imply a theme. It reads like a definition, but it's a guard. Models love to infer. Asked for “dark”, they reach for grey. Asked for “neutral”, they make the page light. <mark class="hl">This rule is there so they don't.</mark></p>
+            </div>
+            <aside class="mnote mnote--peach rv">
+              <span class="k">The model keeps moving</span>
+              <p>In the next DDS release, Neutral and AI both become values of color instead of variants. With the axes already separate, that's a move between two of them, not a new world to document.</p>
+            </aside>
+          </div>
+
+          <div class="row">
+            <figure class="fig wide ifig rv" id="cf-axes">
+              <div class="frame cf mk-x">
+                <div class="cf-bar">
+                  <span class="cf-label">Fig. 06 — Resolve a component</span>
+                </div>
+                <div class="mk-x-ctrls">
+                  <div class="cf-ctrls" role="group" aria-label="Theme">
+                    <span class="mk-x-k" aria-hidden="true">Theme</span>
+                    <button class="cf-btn" type="button" data-axis="theme" data-v="light" aria-pressed="true">Light</button>
+                    <button class="cf-btn" type="button" data-axis="theme" data-v="dark" aria-pressed="false">Dark</button>
+                  </div>
+                  <div class="cf-ctrls" role="group" aria-label="Variant">
+                    <span class="mk-x-k" aria-hidden="true">Variant</span>
+                    <button class="cf-btn" type="button" data-axis="variant" data-v="default" aria-pressed="true">Default</button>
+                    <button class="cf-btn" type="button" data-axis="variant" data-v="ai" aria-pressed="false">AI</button>
+                  </div>
+                  <div class="cf-ctrls" role="group" aria-label="Color">
+                    <span class="mk-x-k" aria-hidden="true">Color</span>
+                    <button class="cf-btn" type="button" data-axis="color" data-v="brand" aria-pressed="true">Brand</button>
+                    <button class="cf-btn" type="button" data-axis="color" data-v="neutral" aria-pressed="false">Neutral</button>
+                  </div>
+                  <div class="cf-ctrls" role="group" aria-label="State">
+                    <span class="mk-x-k" aria-hidden="true">State</span>
+                    <button class="cf-btn" type="button" data-axis="state" data-v="rest" aria-pressed="true">Rest</button>
+                    <button class="cf-btn" type="button" data-axis="state" data-v="hover" aria-pressed="false">Hover</button>
+                    <button class="cf-btn" type="button" data-axis="state" data-v="focus" aria-pressed="false">Focus</button>
+                    <button class="cf-btn" type="button" data-axis="state" data-v="inactive" aria-pressed="false">Inactive</button>
+                  </div>
+                </div>
+                <div class="cf-stage mk-x-stage"></div>
+                <p class="cf-note">Colors are the documented values for each cell. Generated code never writes them: it writes the token, and the page decides the theme.</p>
+              </div>
+              <div class="frame ifig-fallback">
+                <p>Interactive figure: pick a theme, variant, color and state, and see how a checkbox and a button resolve, with the token chain from the component to the palette. A checked checkbox fills with <code>--dds-color-background-brand-base-rest</code> (#0672CB light, #1282D6 dark) or, with <code>color="neutral"</code>, <code>--dds-color-background-neutral-base-rest</code> (#293B4D light, #A4B8CD dark).</p>
+              </div>
+              <figcaption><b>Fig. 06</b><span>Change one axis at a time. The other three never move, and some combinations simply don't exist.</span></figcaption>
+            </figure>
           </div>
         </section>
 
@@ -275,20 +389,50 @@
         <section class="entry" id="e5" aria-labelledby="e5-title">
           <div class="row">
             <div class="main">
-              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">05</span><div><small>Entry 05 · Rebuild</small><h2 id="e5-title">Back to the source</h2></div></header>
-              <p class="rv">We didn't patch a few prop tables. We went back to the live DDS v3 source and checked every component against it: its Storybook entries, its rendered examples, its actual props, before a line of guidance was written.</p>
-              <div class="stats stats--grid">
-                <div class="stat stat--peach" data-reveal="lift" style="--i:0"><strong class="rv" data-count="50" data-decimals="0">50</strong><span>components documented, up from 46</span></div>
-                <div class="stat stat--green" data-reveal="lift" style="--i:1"><strong class="rv" data-count="49" data-decimals="0">49</strong><span>components independently verified against the live system</span></div>
-                <div class="stat stat--blue" data-reveal="lift" style="--i:2"><strong class="rv" data-count="36" data-decimals="0">36</strong><span>documentation pairs merged from two independent sources</span></div>
-                <div class="stat stat--pink" data-reveal="lift" style="--i:3"><strong class="rv" data-count="20" data-decimals="0">20</strong><span>broken cross-references fixed</span></div>
+              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">05</span><div><small>Entry 05 · Tokens</small><h2 id="e5-title">Where a color comes from</h2></div></header>
+              <p class="rv">The study showed that models invent tokens. V2's fix, the manifest, covered components only. In 3.0 the same idea reaches every token and every icon.</p>
+              <p class="rv">A color travels through three tiers:</p>
+
+              <div class="mk-tiers rv" role="img" aria-label="Component token, then semantic token, then global palette. Example: the checkbox's own token points to color/background/NEUTRAL/base-rest, which is resolved per theme and points to color/slate/60, which never changes.">
+                <div class="mk-tier" aria-hidden="true"><small>Component token</small><b>set by the component</b><span>generated code never writes it</span></div>
+                <span class="mk-tier-arrow" aria-hidden="true">→</span>
+                <div class="mk-tier is-key" aria-hidden="true"><small>Semantic token</small><b>color/background/NEUTRAL/base-rest</b><span>resolved per theme: the only tier code touches</span></div>
+                <span class="mk-tier-arrow" aria-hidden="true">→</span>
+                <div class="mk-tier" aria-hidden="true"><small>Global palette</small><b>color/slate/60</b><span>never changes with the theme</span></div>
               </div>
-              <p class="rv">Part of the rebuild merged a second, independently written pass at the same documentation. Where the two disagreed on a fact, the rule was simple: re-verify against the live source, and if it's still uncertain, say so in the file. <mark class="hl">A kit that quietly resolves conflicts looks equally confident either way.</mark> This one doesn't.</p>
+
+              <p class="rv">Generated code only ever touches the middle tier. Components apply their own tokens. The palette never themes, so writing <code>--dds-color-blue-60</code> breaks in dark. Semantic tokens come in two namespaces: <code>--dds-color-*</code> for the default variant and <code>--dds-ai-color-*</code> for the AI variant. Inside an AI area, only the second is allowed.</p>
+              <p class="rv">The color axis works inside the default namespace by swapping one role family for another. Wherever a component binds a <code>BRAND</code> token, its neutral version binds the <code>NEUTRAL</code> token with the same role. Error, focus, inactive and surface tokens don't swap. That's why Neutral never changes meaning.</p>
+              <p class="rv">The harder problem was names. A Figma variable path and its CSS name aren't always a mechanical conversion. So in 3.0, <mark class="hl">every token carries a status</mark>, generated from the source data:</p>
+              <ul class="rv">
+                <li><code>verified</code>: the name comes from the system's own code syntax. Use it.</li>
+                <li><code>derived-unverified</code>: built by a documented rule that has matched every verified sample. Use it.</li>
+                <li><code>lookup-required</code>: never derive a name. Look it up.</li>
+                <li><code>missing-do-not-use</code>: the source has no web name. Never invent one.</li>
+              </ul>
+              <p class="rv">Above all of them is one sentence in the core rules: <mark class="hl">a name that isn't on a closed list doesn't exist, however plausible it looks.</mark></p>
+              <p class="rv">The kit also writes down its traps. <code>--dds-color-text-neutral</code> sounds like “Neutral text”, but it's inverse text, white in light and black in dark, and unrelated to the Neutral option. Its near-twin <code>--dds-color-text-neutral-rest</code> is the real Neutral text. Both sit side by side in the docs, because a model will otherwise pick by name.</p>
             </div>
-            <aside class="mnote mnote--pink rv">
-              <span class="k">New first-class components</span>
-              <p><code>DDSTable</code>, <code>DDSSearch</code>, <code>DDSTimePicker</code> and <code>DDSViewMoreLess</code>.</p>
+            <aside class="mnote mnote--peach rv">
+              <span class="k">Hex for checking only</span>
+              <p>Hex values appear in the docs only to verify a render, always light and dark side by side. Generated code never writes one.</p>
             </aside>
+          </div>
+
+          <div class="row">
+            <figure class="fig wide ifig rv" id="cf-tokens">
+              <div class="frame cf mk-t">
+                <div class="cf-bar">
+                  <span class="cf-label">Fig. 07 — Follow a token</span>
+                  <div class="cf-ctrls mk-t-roles" role="group" aria-label="Role"></div>
+                </div>
+                <div class="cf-stage mk-t-stage" aria-live="polite"></div>
+              </div>
+              <div class="frame ifig-fallback">
+                <p>Interactive figure: pick a role and see its semantic token, its light and dark values, the palette it comes from, and its status. For example, <code>--dds-color-background-surface-primary</code> is #FFFFFF in light and #141D28 in dark, and it's verified.</p>
+              </div>
+              <figcaption><b>Fig. 07</b><span>Nine tokens, from the everyday to the traps. The status decides what Make may do with each name.</span></figcaption>
+            </figure>
           </div>
         </section>
 
@@ -296,27 +440,87 @@
         <section class="entry" id="e6" aria-labelledby="e6-title">
           <div class="row">
             <div class="main">
-              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">06</span><div><small>Entry 06 · Structure</small><h2 id="e6-title">One kit, five tiers</h2></div></header>
-              <p class="rv">Instead of one fixed reading list, the new kit is organized in tiers, so Figma Make only loads what a task needs:</p>
+              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">06</span><div><small>Entry 06 · Theme</small><h2 id="e6-title">Dark is not a filter</h2></div></header>
+              <p class="rv">In V2, dark mode was a skill. In 3.0, it's the theme axis: a mode of the semantic, component and internal token collections. That changes the rules Make follows.</p>
 
               <div class="specimen specimen--peach" data-reveal="lift">
-                <header><h3>The kit, by tier</h3><span>69 guideline files</span></header>
+                <header><h3>Theme rules</h3><span>foundations/themes.md</span></header>
                 <dl>
-                  <dt><code>ROUTER.md</code></dt><dd>The front door, read first in every session.</dd>
-                  <dt><code>core/</code></dt><dd>Always loaded. Hard rules, setup, best practices.</dd>
-                  <dt><code>reference/</code></dt><dd>One file per component, one consistent shape.</dd>
-                  <dt><code>accessibility/</code></dt><dd>Cross-cutting guidance by category, pulled in as a dependency.</dd>
-                  <dt><code>manifests/</code></dt><dd>Machine-checkable JSON, the closed set of what's real.</dd>
-                  <dt><code>skills/</code></dt><dd>Rare, situational guidance, like AI mode, dark mode and carousels.</dd>
+                  <dt>Asked, but always supported</dt><dd>A brief that says “light”, or says nothing, gets no theme class, so a designer whose OS is dark still gets dark. Every screen has to work in both.</dd>
+                  <dt>Scoped</dt><dd><code>dds--dark-mode</code> and <code>dds--light-mode</code> go on the page, on a section, or on one component the brief wants in the other theme: a light card on a dark page. Adding a theme class to fix a color you don't like isn't allowed.</dd>
+                  <dt>Painted</dt><dd>The element that carries the class also gets the surface background and primary text color, so a dark section is never a dark-text island.</dd>
+                  <dt>Theme-free</dt><dd>No hex, and no <code>isDark ? a : b</code> between tokens. The same <code>var(--…)</code> resolves in both.</dd>
                 </dl>
               </div>
 
-              <p class="rv">Every file carries a small frontmatter block: its tier, the phrases that should trigger it, and what it requires. The accessibility guidance that sat orphaned in the first kit is <mark class="hl">now a hard dependency of the components that need it.</mark></p>
+              <p class="rv">Dark also has design principles the kit spells out, so Make can recognize a correct render. <mark class="hl">Elevation goes lighter, not darker.</mark> Borders replace shadows. Content on a filled accent inverts: a switch thumb turns dark when the track is on.</p>
+              <p class="rv">There's a trap here too. DDS has two generations of AI gradient tokens. The legacy one turns pale in dark. The current one doesn't change. The kit bans the legacy generation outright.</p>
             </div>
-            <aside class="mnote rv">
-              <span class="k">One hop only</span>
-              <p>If A requires B and B requires C, C isn't pulled in. Chasing chains is the unbounded reading this design avoids.</p>
-            </aside>
+          </div>
+
+          <div class="row">
+            <figure class="fig wide ifig rv" id="cf-scope">
+              <div class="frame cf mk-s">
+                <div class="cf-bar">
+                  <span class="cf-label">Fig. 08 — Where the theme comes from</span>
+                </div>
+                <div class="mk-x-ctrls">
+                  <div class="cf-ctrls" role="group" aria-label="Operating system">
+                    <span class="mk-x-k" aria-hidden="true">OS</span>
+                    <button class="cf-btn" type="button" data-scope="os" data-v="light" aria-pressed="true">Light</button>
+                    <button class="cf-btn" type="button" data-scope="os" data-v="dark" aria-pressed="false">Dark</button>
+                  </div>
+                  <div class="cf-ctrls" role="group" aria-label="Class on the page">
+                    <span class="mk-x-k" aria-hidden="true">Page</span>
+                    <button class="cf-btn" type="button" data-scope="page" data-v="" aria-pressed="true">None</button>
+                    <button class="cf-btn" type="button" data-scope="page" data-v="dark" aria-pressed="false">Dark</button>
+                    <button class="cf-btn" type="button" data-scope="page" data-v="light" aria-pressed="false">Light</button>
+                  </div>
+                  <div class="cf-ctrls" role="group" aria-label="Class on the main section">
+                    <span class="mk-x-k" aria-hidden="true">Section</span>
+                    <button class="cf-btn" type="button" data-scope="section" data-v="" aria-pressed="true">None</button>
+                    <button class="cf-btn" type="button" data-scope="section" data-v="dark" aria-pressed="false">Dark</button>
+                    <button class="cf-btn" type="button" data-scope="section" data-v="light" aria-pressed="false">Light</button>
+                  </div>
+                  <div class="cf-ctrls" role="group" aria-label="Class on one card">
+                    <span class="mk-x-k" aria-hidden="true">Card</span>
+                    <button class="cf-btn" type="button" data-scope="card" data-v="" aria-pressed="true">None</button>
+                    <button class="cf-btn" type="button" data-scope="card" data-v="dark" aria-pressed="false">Dark</button>
+                    <button class="cf-btn" type="button" data-scope="card" data-v="light" aria-pressed="false">Light</button>
+                  </div>
+                </div>
+                <div class="cf-stage mk-s-stage"></div>
+              </div>
+              <div class="frame ifig-fallback">
+                <p>Interactive figure: a mock screen with a header, a main section and two cards. Set the OS theme and add theme classes to the page, the section or one card, and each area shows which theme it resolves to and why: following the OS, inherited from an ancestor, or a nested override.</p>
+              </div>
+              <figcaption><b>Fig. 08</b><span>The nearest theme class wins; with none, the OS decides. Nesting is allowed, so a light card can sit on a dark page.</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="row">
+            <div class="fig-pair wide">
+              <figure class="fig rv">
+                <button type="button" class="fig-zoom">
+                  <span class="frame">
+                    <span class="zoom-hint" aria-hidden="true">Click to zoom</span>
+                    <span class="sr-only">Enlarge figure: </span>
+                    <img src="../assets/images/cases/makekit/gallery-essentials-light.png" alt="The kit's gallery in light theme: Essentials section with Button, Badge and Card cards. The Button card shows filled, outline, minimal and ghost buttons in brand, neutral role and AI columns." width="1903" height="747" loading="lazy" />
+                  </span>
+                </button>
+                <figcaption><b>Fig. 09</b><span>The kit's gallery, light.</span></figcaption>
+              </figure>
+              <figure class="fig rv">
+                <button type="button" class="fig-zoom">
+                  <span class="frame">
+                    <span class="zoom-hint" aria-hidden="true">Click to zoom</span>
+                    <span class="sr-only">Enlarge figure: </span>
+                    <img src="../assets/images/cases/makekit/gallery-essentials-dark.png" alt="The same gallery view in dark theme. The neutral role filled button turns light slate, and the AI gradient button stays the same." width="1901" height="750" loading="lazy" />
+                  </span>
+                </button>
+                <figcaption><b>Fig. 10</b><span>The same view, dark. One switch in the header; every preview inherits it.</span></figcaption>
+              </figure>
+            </div>
           </div>
         </section>
 
@@ -324,39 +528,40 @@
         <section class="entry" id="e7" aria-labelledby="e7-title">
           <div class="row">
             <div class="main">
-              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">07</span><div><small>Entry 07 · Cheaper</small><h2 id="e7-title">Load only what the brief needs</h2></div></header>
-              <p class="rv">The router scans the whole brief against a trigger table. A brief that mentions a date picker loads <code>date-picker.md</code>, and also <code>form-field.md</code>, because that's a hard dependency, not optional reading.</p>
-              <p class="rv">That's where “cheaper” comes from. The kit grew to 69 guideline files and 474 KB, but no session reads all of it:</p>
-              <ul class="rv">
-                <li>The full study brief (a form with ten field types, a side nav, a modal and a status screen) loads 29 files: 175 KB, 37% of the kit.</li>
-                <li>A single confirmation modal loads 9 files: 63 KB, 13% of the kit.</li>
-              </ul>
-              <p class="rv"><mark class="hl">Less to read means fewer tokens per session</mark>, and fewer chances for the model to latch onto guidance meant for something else.</p>
+              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">07</span><div><small>Entry 07 · Color</small><h2 id="e7-title">Neutral, only when asked</h2></div></header>
+              <p class="rv">Neutral is the newest of the three. It gives designers more room inside Dell's palette, especially on pages heavy with content, where a screen full of bright blue controls gets tiring. It was also the axis with the most ways to go wrong, so it has the most rules.</p>
+              <p class="rv"><b>It exists on specific components only.</b> Checkbox, Radio button, Switch, Tabs, Pagination, View more/less, Date picker, Loading indicator, Progress tracker and Side navigation, and most recently Slider. Anywhere else, the kit tells Make to say the option doesn't exist, not to fake it with CSS.</p>
+              <p class="rv"><b>It's opt-in.</b> Brand is the default. Neutral is used only when someone asks for neutral, non-brand or “less blue”. <mark class="hl">Words like “subtle” or “quieter” don't trigger it.</mark> Make keeps brand and mentions that a Neutral option exists. An early router sent “subtle” to the Neutral docs. A test round caught it, and the router row was rewritten.</p>
+              <p class="rv"><b>It's set once per group.</b> On Tabs, Progress tracker and Side navigation, <code>color</code> goes on the wrapper, never on the children. On checkbox and radio lists, which have no wrapper prop, it goes on every item. Brand and Neutral never mix inside one group.</p>
+              <p class="rv"><b>It's not the other “neutral”.</b> The secondary-action button is <code>kind="outline" color="neutral"</code>, and that's always correct, whether anyone asked for neutral or not. AI buttons have neutral colors of their own. Neither is the Neutral option, and the docs keep the three apart in a “Not the same thing” table.</p>
+              <p class="rv"><b>It stays out of AI areas</b>, and it never changes meaning: error stays red, focus stays visible, and inactive stays inactive.</p>
             </div>
-            <aside class="mnote mnote--green rv">
-              <span class="k">Measured from the kit files</span>
-              <p>Manifests are only opened on demand, e.g. to check whether a token or icon exists.</p>
+            <aside class="mnote mnote--peach rv">
+              <span class="k">Why it exists</span>
+              <p>Content-heavy pages, like settings or long forms, where every brand-blue control competes for attention.</p>
             </aside>
           </div>
 
           <div class="row">
-            <figure class="fig wide ifig rv" id="cf-router">
-              <div class="frame cf mk-r">
+            <figure class="fig wide ifig rv" id="cf-neutral">
+              <div class="frame cf mk-n">
                 <div class="cf-bar">
-                  <span class="cf-label">Fig. 05 — The router at work</span>
-                  <div class="cf-ctrls" role="group" aria-label="Brief">
-                    <button class="cf-btn" type="button" data-brief="study" aria-pressed="true">Study brief</button>
-                    <button class="cf-btn" type="button" data-brief="modal" aria-pressed="false">Confirmation modal</button>
-                    <button class="cf-btn" type="button" data-brief="custom" aria-pressed="false">Write your own</button>
-                  </div>
+                  <span class="cf-label">Fig. 11 — Does this brief get Neutral?</span>
                 </div>
-                <div class="cf-stage mk-r-stage"></div>
-                <p class="cf-note">File sizes and router rules come from the kit itself. Manifests are opened only on demand, so they never count toward a brief.</p>
+                <div class="mk-n-briefs" role="group" aria-label="Brief"></div>
+                <div class="cf-stage mk-n-stage" aria-live="polite"></div>
               </div>
               <div class="frame ifig-fallback">
-                <p>Interactive figure: a brief is scanned against the router's trigger table, and the files it loads light up in the kit. The study brief loads 29 files (175 KB, 37% of the kit); a confirmation modal loads 9 files (63 KB, 13%).</p>
+                <ul class="mk-fallback-list">
+                  <li><b>“Use the neutral style for these filters”</b>: yes, <code>color="neutral"</code> on every checkbox.</li>
+                  <li><b>“Make it a bit more subtle”</b>: no. Brand stays, and Make mentions that a Neutral option exists.</li>
+                  <li><b>“A dark settings page”</b>: no. Dark theme on the page; dark doesn't imply Neutral.</li>
+                  <li><b>“Neutral tabs”</b>: yes, once on <code>DDSTabs</code>, never on each tab.</li>
+                  <li><b>“Make the buttons neutral”</b>: buttons have no Neutral option. Roles stay, and Make says so.</li>
+                  <li><b>“Neutral controls next to the AI summary”</b>: Neutral outside the AI area only.</li>
+                </ul>
               </div>
-              <figcaption><b>Fig. 05</b><span>The full study brief loads 29 files, 37% of the kit. A single confirmation modal loads 9 files, 13%.</span></figcaption>
+              <figcaption><b>Fig. 11</b><span>Six briefs, six answers. The hard part isn't applying Neutral, it's knowing when not to.</span></figcaption>
             </figure>
           </div>
         </section>
@@ -365,35 +570,101 @@
         <section class="entry" id="e8" aria-labelledby="e8-title">
           <div class="row">
             <div class="main">
-              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">08</span><div><small>Entry 08 · Enforcement</small><h2 id="e8-title">If it's not in the manifest, it doesn't exist</h2></div></header>
-              <p class="rv">Documentation alone didn't stop invention. In the study, every build made up plausible <code>--dds-*</code> tokens, even with the full guidance loaded. So the kit now has an enforcement layer.</p>
-              <p class="rv"><code>manifests/components.json</code> is a closed set. <mark class="hl">If a <code>DDS*</code> name isn't in there, it does not exist</mark>, no matter how plausible it sounds. The same goes for tokens and icons. An AI code generator can no longer confidently invent a component that merely sounds real.</p>
+              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">08</span><div><small>Entry 08 · Variant</small><h2 id="e8-title">The AI variant has edges</h2></div></header>
+              <p class="rv">AI in 3.0 is a variant of real components, with its own indigo-slate palette and the signature berry → purple → blue gradient. The work was deciding where it starts, where it stops, and what happens to everything else.</p>
+              <p class="rv"><b>Where it starts: the AI region.</b> An AI card (<code>DDSCard variant="ai"</code>), or a container painted with an AI surface token, makes every child part of an AI region. Inside it, every AI-capable component gets <code>variant="ai"</code>. <mark class="hl">A plain <code>DDSButton</code> inside an AI card is a bug.</mark></p>
+              <p class="rv"><b>What has an AI variant.</b> Only Button, Card, Text input, Text area, Label, Helper text, Loading indicator, Progress bar and Accordion. Headline and Skeleton are AI-only compositions without a code component, documented like components.</p>
+              <p class="rv"><b>Everything else: a fallback table.</b> Text gets a typography class and an AI text token. Icons inherit their color. The sparkles signifier gets the gradient when it stands alone. Links, tags and badges stay unchanged. Dividers stay <code>DDSDivider</code>. A checkbox, a select or a table moves outside the region. Warnings and info messages never live inside it.</p>
             </div>
           </div>
 
           <div class="row">
-            <figure class="fig main ifig rv" id="cf-manifest">
-              <div class="frame cf mk-m">
-                <div class="cf-bar"><span class="cf-label">Fig. 06 — Ask the manifest</span></div>
-                <div class="cf-stage mk-m-stage">
-                  <label class="sr-only" for="mk-m-input">Component name</label>
-                  <input id="mk-m-input" class="mk-m-input" type="text" value="DDSSuperButton" autocomplete="off" spellcheck="false" />
-                  <div class="mk-m-try" role="group" aria-label="Try a name">
-                    <span aria-hidden="true">Try:</span>
-                    <button type="button">DDSSideNav</button>
-                    <button type="button">DDSProgressTracker</button>
-                    <button type="button">DDSModalFooter</button>
-                    <button type="button">DDSStepper</button>
-                    <button type="button">DDSCalendar</button>
+            <figure class="fig main rv">
+              <div class="fig-pair mk-btn-pair">
+                <button type="button" class="fig-zoom">
+                  <span class="frame">
+                    <span class="zoom-hint" aria-hidden="true">Click to zoom</span>
+                    <span class="sr-only">Enlarge figure: </span>
+                    <img src="../assets/images/cases/makekit/gallery-button-light.png" alt="The Button card from the kit's gallery, light theme. Columns Brand, Neutral role and AI; rows Filled, Outline, Minimal and Ghost. The AI Minimal cell reads: Not supported by the AI Button API." width="584" height="490" loading="lazy" />
+                  </span>
+                </button>
+                <button type="button" class="fig-zoom">
+                  <span class="frame">
+                    <span class="zoom-hint" aria-hidden="true">Click to zoom</span>
+                    <span class="sr-only">Enlarge figure: </span>
+                    <img src="../assets/images/cases/makekit/gallery-button-dark.png" alt="The same Button card in dark theme." width="584" height="490" loading="lazy" />
+                  </span>
+                </button>
+              </div>
+              <figcaption><b>Fig. 12</b><span>The Button card in the gallery. It shows what doesn't exist as clearly as what does.</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="row">
+            <div class="main">
+              <p class="rv"><b>The hardest part: buttons in dark.</b> Sasha exported every AI button variant and put light and dark side by side, checking the contrast of each cell in both themes. Several cells are defective in dark. Some text turns black on a dark fill. Some hover states put light text on an equally light background. A legacy token behind one focus fill turns pale. We couldn't fix the source from the kit, but <mark class="hl">we could make sure Make never lands on those cells.</mark></p>
+            </div>
+          </div>
+
+          <div class="row">
+            <figure class="fig wide ifig rv" id="cf-aibtn">
+              <div class="frame cf mk-ab">
+                <div class="cf-bar">
+                  <span class="cf-label">Fig. 13 — AI buttons, light and dark</span>
+                  <div class="cf-ctrls">
+                    <div class="cf-ctrls" role="group" aria-label="Theme">
+                      <button class="cf-btn" type="button" data-ab="light" aria-pressed="false">Light</button>
+                      <button class="cf-btn" type="button" data-ab="dark" aria-pressed="true">Dark</button>
+                    </div>
+                    <button class="cf-btn" type="button" data-ab-map aria-pressed="false">Apply the mapping</button>
                   </div>
-                  <div class="mk-m-verdict" aria-live="polite"></div>
                 </div>
+                <div class="cf-stage mk-ab-stage"></div>
+                <p class="cf-note">Rendered from the kit's export of every AI button variant: rest, hover, pressed and focus, medium size. Contrast is measured on the button's own fill.</p>
               </div>
               <div class="frame ifig-fallback">
-                <p>Interactive figure: type a component name and it is checked against the kit's real manifest (85 exports, including composition parts like <code>DDSModalFooter</code>). A name that isn't listed doesn't exist.</p>
+                <p>Interactive figure: the AI button grid (gradient, neutral, neutral strong and neutral subtle, in filled, outline and ghost), rendered in rest, hover, pressed and focus. In dark, defective cells are marked: text that turns black on a dark fill, hover states where text and background match, and a focus fill that turns pale. “Apply the mapping” shows the one cell the kit chooses for each need.</p>
               </div>
-              <figcaption><b>Fig. 06</b><span>Checks against the real manifest: 85 exports, including composition parts like DDSModalFooter.</span></figcaption>
+              <figcaption><b>Fig. 13</b><span>Switch to dark to see where the source breaks, then apply the mapping to see where Make lands instead.</span></figcaption>
             </figure>
+          </div>
+
+          <div class="row">
+            <div class="main">
+              <p class="rv">The kit turns that into one prop set per <em>need</em>:</p>
+              <div class="jtable-wrap" data-reveal="lift">
+                <table class="jtable">
+                  <caption>AI buttons, by need</caption>
+                  <thead>
+                    <tr><th scope="col">Need</th><th scope="col">Light</th><th scope="col">Dark</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Primary AI action</th><td>filled · gradient, any size</td><td>filled · gradient, <code>lg</code> or <code>md</code> only</td></tr>
+                    <tr><th scope="row">Suggestion chip</th><td>outline · gradient</td><td>outline · neutral-subtle</td></tr>
+                    <tr><th scope="row">Secondary</th><td>outline · neutral</td><td>outline · neutral-subtle</td></tr>
+                    <tr><th scope="row">Tertiary, thumbs, close</th><td>ghost · neutral</td><td>ghost · neutral-subtle</td></tr>
+                    <tr><th scope="row">On the gradient</th><td>ghost · neutral-subtle</td><td>same</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="rv">A table isn't enough when the theme follows the OS, because the code can't know in advance which column applies. So the kit ships a small helper. <code>useDdsTheme</code> reads the nearest theme class or the OS preference, and reads again when either changes. <code>aiButton</code> turns a need into props:</p>
+              <div class="mk-code rv">
+                <div class="mk-code-file" aria-hidden="true"><span>variants/ai/context.md</span><span>excerpt</span></div>
+<pre><code>const ref = useRef&lt;HTMLDivElement&gt;(null)
+const t = useDdsTheme(ref)              // 'light' | 'dark'
+
+&lt;DDSButton variant="ai" {...aiButton.primary(t, 'sm')}&gt;
+  Summarize
+&lt;/DDSButton&gt;
+// in dark, 'sm' is bumped to 'md': the helper enforces the mapping</code></pre>
+              </div>
+              <p class="rv">Every AI pattern's canonical code uses it, so Make picks it up by example as well as by rule.</p>
+              <p class="rv">The trust rules sit around all of this. AI styling only for AI experiences, never as a “premium” look. Every AI-generated block is followed by an attribution caption. Every chat input carries the verification line. Streaming output has a stop control you can reach by keyboard.</p>
+            </div>
+            <aside class="mnote mnote--blue rv">
+              <span class="k">A trust signal</span>
+              <p>Users must be able to tell AI output from regular UI. That's why the AI style is never decoration.</p>
+            </aside>
           </div>
         </section>
 
@@ -401,26 +672,37 @@
         <section class="entry" id="e9" aria-labelledby="e9-title">
           <div class="row">
             <div class="main">
-              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">09</span><div><small>Entry 09 · Consistency</small><h2 id="e9-title">Same nine sections, every time</h2></div></header>
-              <p class="rv">Every component file now follows the same shape, so you always know where to look: Description · When to use / when not to use · Props · Usage · Layout · States · Accessibility · Content · Not a substitute for.</p>
-              <p class="rv">The last section is new, and one of the most useful: <mark class="hl">a quick table saying why this isn't the component you want</mark> if you're tempted to use it for the wrong job. <code>DDSTag</code> is not a substitute for <code>DDSBadge</code>, because Tag is interactive and dismissible, and Badge is a non-interactive status display.</p>
+              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">09</span><div><small>Entry 09 · Routing</small><h2 id="e9-title">The router, rebuilt</h2></div></header>
+              <p class="rv">V2's router matched triggers to tiers. In 3.0 it's <mark class="hl">a contract for the whole session.</mark></p>
+              <p class="rv"><b>A fixed reading order.</b> Before any row, Make loads the same files every time, in the same order: the core rules, setup, the default essentials, best practices, the accessibility rules, the resolution model, the foundation rules, color, then typography and spacing. Order matters. The rules that decide what may appear come before the components that use them.</p>
+              <p class="rv"><b>Rows by meaning, not just by name.</b> Rows match component names, and also intent. “Dark”, “dark section” or “follows the OS” loads <code>foundations/themes.md</code>. “Neutral”, “non-brand” or “less blue” loads the Neutral docs. “Subtle” routes to the rule that says <em>don't</em> switch to Neutral. “AI”, “assistant”, “summary” or “feedback on AI” loads the AI variant in reading order, then the matching patterns and every component they use. “Something seems missing” has a row too: the inventory, the open decisions, then the fallback rule.</p>
+              <p class="rv"><b>Accessibility travels with the component.</b> Every component and pattern doc opens with an Accessibility line naming the topic files it needs, from the accessibility team's own guideline. A script writes those lines from a map, so they can't drift.</p>
+              <p class="rv"><b>Self-checks close the loop.</b> After generating, Make runs the foundation self-check, the accessibility self-check and, for AI work, the AI self-check. Almost every item can be checked by searching the code (“no <code>dds--dark-mode</code> unless the brief asked for dark”), and each points back to the rule it checks.</p>
+              <p class="rv"><b>Precedence is written down.</b> Required accessibility items override everything. Core and foundations override the imported component references.</p>
             </div>
-            <aside class="mnote mnote--peach rv">
-              <span class="k">The study's gaps became files</span>
-              <p>The modal and side-nav compositions every build had to guess are now documented, and loaded automatically whenever their parent component is.</p>
+            <aside class="mnote mnote--green rv">
+              <span class="k">The same steps, for people</span>
+              <p>The gallery's Review Guidelines tab gives designers the same sequence: route, load dependencies, resolve the axes, implement from public APIs, review behavior, run the self-checks.</p>
             </aside>
           </div>
 
           <div class="row">
-            <figure class="fig wide ifig rv" id="cf-anatomy">
-              <div class="frame cf mk-a">
-                <div class="cf-bar"><span class="cf-label">Fig. 07 — reference/components/button.md</span></div>
-                <div class="cf-stage mk-a-stage"></div>
+            <figure class="fig wide ifig rv" id="cf-route">
+              <div class="frame cf mk-r3">
+                <div class="cf-bar">
+                  <span class="cf-label">Fig. 14 — A brief, routed</span>
+                  <div class="cf-ctrls" role="group" aria-label="Brief">
+                    <button class="cf-btn" type="button" data-route="settings" aria-pressed="true">Dark settings, neutral switches</button>
+                    <button class="cf-btn" type="button" data-route="chat" aria-pressed="false">AI chat panel</button>
+                    <button class="cf-btn" type="button" data-route="modal" aria-pressed="false">Confirmation modal</button>
+                  </div>
+                </div>
+                <div class="cf-stage mk-r3-stage"></div>
               </div>
               <div class="frame ifig-fallback">
-                <p><b>9 · Not a substitute for</b> (new): <code>DDSLink</code>, because Button triggers actions and Link navigates to another page; <code>DDSTag</code>, because Button is an action trigger and Tag is metadata or filter display.</p>
+                <p>Interactive figure: pick a brief and watch <code>ROUTER.md</code> load files in order. First the same always-on files, then each row the brief matches, with the phrase that triggered it, then the accessibility topics named by each component, then the self-checks.</p>
               </div>
-              <figcaption><b>Fig. 07</b><span>The real DDSButton file, section by section.</span></figcaption>
+              <figcaption><b>Fig. 14</b><span>Every session starts the same way. What changes is which rows the brief wakes up.</span></figcaption>
             </figure>
           </div>
         </section>
@@ -429,15 +711,84 @@
         <section class="entry" id="e10" aria-labelledby="e10-title">
           <div class="row">
             <div class="main">
-              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">10</span><div><small>Entry 10</small><h2 id="e10-title">Results and what's next</h2></div></header>
-              <p class="rv">The biggest difference you feel with the new kit is confidence: fewer invented props, fewer hand-rolled substitutes for components that already exist, and an explicit signal whenever something is genuinely uncertain, instead of everything sounding equally sure.</p>
-              <p class="rv">The kit is now integrated for every designer at Dell, and other design system teams have used it as the base for bringing their own guidance up to the same standard.</p>
+              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">10</span><div><small>Entry 10 · Documents</small><h2 id="e10-title">Components and patterns a model can't misread</h2></div></header>
+              <p class="rv">V2 gave every component the same nine sections. In 3.0, every <em>kind</em> of document has its own schema, written in the README: components, patterns, rules, checklists, indexes and decisions each have their own shape.</p>
+              <p class="rv"><b>The Variants matrix comes first.</b> Before any prop, a component doc says which variant · color cells exist in light and dark. Each cell is supported, supported but not yet checked against a source render, supported with documented defects, or not available. <mark class="hl">The model learns what it may build before it learns how.</mark></p>
+              <p class="rv"><b>Figma ↔ code is a table, not prose.</b> <code>Color = Neutral Subtle</code> becomes <code>color="neutral-subtle"</code>. <code>AI - Icon button</code> becomes <code>&lt;DDSButton variant="ai" iconOnly rounded aria-label="…"&gt;</code>. Designers speak Figma, Make writes code, and this table is where they meet.</p>
+              <p class="rv"><b>Wrong / Right pairs.</b> Every rule that's easy to break has one. A model copies examples more faithfully than it follows sentences, so the kit gives it the right example to copy.</p>
+              <p class="rv"><b>Patterns have slots.</b> The AI patterns (chat panel, chat input, summary card, suggestion chips, feedback controls, feedback card and attribution caption) each have an anatomy drawing and a slot table. Each slot says which component, which props, which token and which spacing, and whether it's required or optional. The summary card's caption and feedback are required. Its follow-up chip appears only when the brief asks.</p>
+            </div>
+          </div>
+
+          <div class="row">
+            <figure class="fig wide ifig rv" id="cf-docs">
+              <div class="frame cf mk-d">
+                <div class="cf-bar">
+                  <span class="cf-label">Fig. 15 — Two documents, opened</span>
+                  <div class="cf-ctrls" role="group" aria-label="Document">
+                    <button class="cf-btn" type="button" data-doc="button" aria-pressed="true">components/button.md</button>
+                    <button class="cf-btn" type="button" data-doc="chat" aria-pressed="false">patterns/chat-panel.md</button>
+                  </div>
+                </div>
+                <div class="cf-stage mk-d-stage"></div>
+              </div>
+              <div class="frame ifig-fallback">
+                <p>Interactive figure: the real section order of <code>components/button.md</code> (Summary, Variants, Props, Figma ↔ code, Choosing values, Sizes, Tokens, States, Accessibility, Wrong / Right, Open decisions) and <code>patterns/chat-panel.md</code> (Summary, Anatomy, Slots, States, Accessibility, Canonical code, Anti-patterns, Open decisions), with a short excerpt of each section.</p>
+              </div>
+              <figcaption><b>Fig. 15</b><span>A component and a pattern, section by section. Pick a section to read a short excerpt.</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="row">
+            <div class="main">
+              <p class="rv"><b>Two kinds of component docs, and who wins.</b> Alongside the docs written in the kit's format, 3.0 includes React references imported from the system's own documentation, for components the kit hadn't rewritten yet. They're complete, but they predate the rules. The router says so, and says that core, foundations and the essentials win when they disagree. For example: always pass <code>type="font-icon"</code> to <code>DDSIcon</code>, and use <code>inactive</code>, not <code>disabled</code>.</p>
+              <p class="rv"><b>Open decisions, with interim rules.</b> V2 said “say so when something is uncertain”. In 3.0, every unresolved question is an entry in <code>open-decisions.md</code>: the question, the current state, an interim rule Make follows meanwhile, and the action the system owner needs to take. <mark class="hl">An unknown no longer means a guess.</mark> It means a documented, temporary rule.</p>
+            </div>
+          </div>
+
+          <div class="row">
+            <figure class="fig wide rv">
+              <button type="button" class="fig-zoom">
+                <span class="frame">
+                  <span class="zoom-hint" aria-hidden="true">Click to zoom</span>
+                  <span class="sr-only">Enlarge figure: </span>
+                  <img src="../assets/images/cases/makekit/gallery-patterns.png" alt="The Patterns tab in the kit's gallery: a Summary Card titled What customers are saying, with an AI attribution line and thumbs buttons; a Chat Input with a sparkles icon, Ask me a question placeholder, a gradient send button and a verification line; and the top of a Chat Panel with its gradient Virtual Assistant header." width="1892" height="746" loading="lazy" />
+                </span>
+              </button>
+              <figcaption><b>Fig. 16</b><span>Patterns in the gallery: each one is the canonical code from its doc, rendered live.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 11 -->
+        <section class="entry" id="e11" aria-labelledby="e11-title">
+          <div class="row">
+            <div class="main">
+              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">11</span><div><small>Entry 11</small><h2 id="e11-title">What designers get, and what's next</h2></div></header>
+              <p class="rv">Designers never read most of this. They meet it as the kit's gallery, a working site built with the kit itself, inside Figma Make:</p>
+
+              <div class="specimen specimen--peach" data-reveal="lift">
+                <header><h3>The kit's gallery</h3><span>five tabs</span></header>
+                <dl>
+                  <dt>Introduction</dt><dd>What's new in the kit.</dd>
+                  <dt>How to use</dt><dd>Four steps: activate the kit, install its dependencies, name it in the prompt (“using the existing design system and Make Kit”), and add lasting context: a visual reference, a project <code>guideline.md</code>, a plan for complex flows. Plus reusable prompt templates.</dd>
+                  <dt>Components</dt><dd>Every routed component family as a live preview, with its guideline and its code. One Light/Dark switch in the header sets the theme for every preview, and each card's tags say whether it has an AI variant or a Neutral option.</dd>
+                  <dt>Patterns</dt><dd>Each AI pattern, rendered from its canonical code.</dd>
+                  <dt>Review Guidelines</dt><dd>The rules, in the order the router applies them.</dd>
+                </dl>
+              </div>
+
+              <p class="rv">The kit is also built to stay true. The token lists, the color docs, the Neutral component map and the accessibility pointers are generated from source data by scripts, never edited by hand. A verifier checks the guidelines, and a coverage audit compares the kit with the components the system actually ships. Every round of testing with briefs ended in specific rule changes, recorded in the changelog with the reason for each.</p>
+              <p class="rv">The kit is integrated for every designer at Dell, and other design system teams have used it as a base for their own.</p>
               <figure class="pull pull--said rv">
                 <p>One of the most advanced Make Kits among the companies using Figma Make.</p>
                 <figcaption>How Figma's team described it in our weekly meetings</figcaption>
               </figure>
-              <p class="rv">Documentation solves half the problem. The other half is getting matching code out of Figma Make. Figma's MCP server gives an AI coding agent the real structure, variables and Code Connect mappings of a design. The Make Kit gives it the real components and props. Together, <mark class="hl">the agent never has to guess either one.</mark></p>
-              <p class="rv">Next: bring the kit and the MCP workflow to more teams, treat every conflict note in the kit as an open question, and check every new DDS release the same way: live source first, always.</p>
+
+              <p class="rv">What's next has three parts.</p>
+              <p class="rv"><b>The next DDS release.</b> Neutral and AI both become values of color, not variants. The kit's Neutral and AI components get updated with it, and the resolution model moves one axis.</p>
+              <p class="rv"><b>Breakpoints and responsiveness.</b> It's what designers ask for most: more defined control over how a screen adapts. It's hard to describe to a model without it guessing, and we're studying ways to make it clearer to the machine.</p>
+              <p class="rv"><b>Hub of truth.</b> This kit became the base for a larger project now in the works. Hub of truth brings the system's rich documentation on content, design, code and behavior into the DDS MCP server. <mark class="hl">Developers get generated code they can read</mark>, plus a translation layer that covers how to take the React code Make generates into the languages Dell's developers use: React, Vanilla and Angular.</p>
 
               <p class="sign-off rv">Thank you for reading</p>
               <a class="next" href="aiorc.html" data-reveal="lift">
@@ -447,7 +798,7 @@
             </div>
             <aside class="mnote mnote--blue rv">
               <span class="k">Thanks</span>
-              <p>Miguel Wermuth and Selina Nie, our main user testers and evangelists; Sasha Souza, Karim Merchant and Itee Sharma; the accessibility team; and everyone who took part in the study this kit is built on.</p>
+              <p>Sasha Souza, my partner through the development of Version 3.0. Miguel Wermuth and Selina Nie, our main user testers and evangelists. Karim Merchant and Itee Sharma. The accessibility team, whose guideline the kit now routes. And everyone who took part in the study this kit grew from.</p>
             </aside>
           </div>
         </section>
