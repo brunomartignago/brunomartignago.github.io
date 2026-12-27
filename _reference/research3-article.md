@@ -10,8 +10,6 @@ The third part of my research on web page structure is a tool. You give it a web
 
 - **Built with:** Claude, as a peer developer
 
-- **Tested on:** 5 pages I reviewed, then new pages for every change
-
 - **Status:** Open source, in active development
 
 - **Code:** GitHub repository
