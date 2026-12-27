@@ -36,6 +36,7 @@
 .case--task     { --accent: #FD93E2; --accent-d: #8B487A; }
 .case--research2 { --accent: #60E7FF; --accent-d: #348796; }
 .case--makekit  { --accent: #FFB37A; --accent-d: #9A4F1C; }
+.case--research3 { --accent: #FD93E2; --accent-d: #8B487A; }
 
 /* ================= Tokens: Night edition ================= */
 
@@ -999,6 +1000,15 @@ html:has(.journal--night) {
 
 .defn--peach .term .no {
   background-color: #FFB37A;
+}
+
+.defn--pink {
+  box-shadow: 6px 6px 0 0 #8B487A;
+  --lift-shadow: #8B487A;
+}
+
+.defn--pink .term .no {
+  background-color: #FD93E2;
 }
 
 .journal--night .defn .term .no {

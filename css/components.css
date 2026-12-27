@@ -579,6 +579,65 @@
   }
 }
 
+/* ---------- Featured project 3 visual: suggest, then review (js/draft.js) ---------- */
+
+.dr-static {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.dr-box {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid #CFC7C0;
+  border-radius: 6px;
+  background-color: #ECE6E1;
+  transition: background-color 300ms, border-color 200ms, opacity 300ms, transform 300ms var(--ease-land);
+}
+
+.dr-box span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background-color: #FFFFFF;
+  color: var(--text-primary);
+  font: var(--weight-medium) 10px/1.2 var(--font-mono);
+  transform: translate(-50%, -50%);
+}
+
+.dr-box span:empty {
+  display: none;
+}
+
+.dr-box.is-dash {
+  border: 2px dashed #8B487A;
+}
+
+.dr-box.is-now {
+  z-index: 1;
+  border-color: var(--text-primary);
+  background-color: #FD93E2;
+  transform: scale(1.05);
+}
+
+.dr-box.is-done {
+  border: 2px solid var(--text-primary);
+  background-color: var(--c);
+}
+
+.dr-box.is-done span {
+  background-color: transparent;
+}
+
+.dr-box.is-out {
+  opacity: .15;
+  transform: scale(.7);
+}
+
 /* ---------- Featured project 2 visual: attention map (js/gaze.js) ---------- */
 
 .gaze {

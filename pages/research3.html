@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>From hand-drawn boxes to a reviewed draft — Bruno Martignago</title>
+  <meta name="description" content="Part 3 of a research project on web page structure: an open-source tool that captures a page, finds its elements and suggests what each one is, and the AI agent that showed where it was wrong." />
+
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/motion.css" />
+  <link rel="stylesheet" href="../css/journal.css" />
+  <link rel="stylesheet" href="../css/figures.css" />
+
+  <!-- Flags JS before first paint so pre-animation states never flash; without JS everything renders at rest -->
+  <script>
+    document.documentElement.classList.add("js");
+    addEventListener("load", () => { if (!window.Journal) document.documentElement.classList.remove("js"); });
+  </script>
+  <script src="../js/motion.js" defer></script>
+  <script src="../js/journal.js" defer></script>
+  <script src="../js/figures/core.js" defer></script>
+  <script src="../js/figures/research3.js" defer></script>
+
+  <!-- Page transitions: must run before first render, so no defer; wait for the hero media -->
+  <link rel="expect" href="#case-hero-media" blocking="render" />
+  <script src="../js/transitions.js"></script>
+</head>
+
+<body class="journal case--research3">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand">
+        <img src="../assets/images/logo.png" alt="Bruno Martignago logo" class="brand-icon" width="69" height="77" />
+        <span class="crumb">Bruno Martignago <span>/ From hand-drawn boxes to a reviewed draft</span></span>
+      </a>
+      <span class="header-meta" data-read-left>12 min read</span>
+    </div>
+    <div class="header-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+
+    <section class="cover">
+      <div class="cover-text">
+        <p class="eyebrow rise" style="--d:0ms"><b>Case file 03</b> · Research · Part 3 of 3</p>
+        <h1 class="case-title rise" style="--d:80ms">I used to draw every box by hand. <mark>Now I review a draft.</mark></h1>
+        <p class="lede rise" style="--d:200ms">The third part of my research on web page structure is a tool. You give it a web address, it finds the elements on the page and suggests what each one is, and you decide. This is how it works, how to use it, and how an AI agent showed me where it was wrong.</p>
+      </div>
+
+      <aside class="index-card" data-reveal="lift" aria-label="Project facts">
+        <h2>Index card</h2>
+        <dl>
+          <dt>Role</dt><dd>Researcher &amp; designer</dd>
+          <dt>Built with</dt><dd>Claude, as a peer developer</dd>
+          <dt>Status</dt><dd>Open source, in active development</dd>
+          <dt>Code</dt><dd><a href="https://github.com/brunomartignago/web_anatomy_annotation_tool" target="_blank" rel="noopener">GitHub repository</a></dd>
+          <dt>Methods</dt>
+          <dd>
+            <span class="jtags">
+              <span class="jtag jtag--pink">Design tooling</span>
+              <span class="jtag jtag--yellow">AI agents</span>
+              <span class="jtag jtag--green">Blind labeling</span>
+            </span>
+          </dd>
+          <dt>Read</dt><dd><span data-read-time>~12 min</span> · 10 entries</dd>
+        </dl>
+      </aside>
+
+      <figure class="fig fig--taped cover-fig rv">
+        <button type="button" class="fig-zoom">
+          <span class="frame">
+            <span class="zoom-hint" aria-hidden="true">Click to zoom</span>
+            <span class="sr-only">Enlarge figure: </span>
+            <img
+              src="../assets/images/cases/research3/review_mode.jpg"
+              alt="The annotation tool with the USA.gov homepage open. Dashed boxes mark every suggested element, and the panel on the right shows how sure the tool is of each label."
+              width="1800" height="1125"
+              id="case-hero-media"
+              data-vt-hero
+            />
+          </span>
+        </button>
+        <figcaption><b>Fig. 01</b><span>The tool with 123 suggestions waiting for review on USA.gov. Dashed means nobody has checked it yet.</span></figcaption>
+      </figure>
+    </section>
+
+    <div class="journal-grid">
+
+      <nav class="toc-nav" aria-label="Contents">
+        <details class="toc" open>
+          <summary>Contents</summary>
+          <ol>
+            <li><a href="#e1"><span>01</span>Context</a></li>
+            <li><a href="#e2"><span>02</span>One box, four labels</a></li>
+            <li><a href="#e3"><span>03</span>From a web address to a labeled page</a></li>
+            <li><a href="#e4"><span>04</span>You review, it drafts</a></li>
+            <li><a href="#e5"><span>05</span>A second pair of eyes</a></li>
+            <li><a href="#e6"><span>06</span>Where they disagree</a></li>
+            <li><a href="#e7"><span>07</span>What the disagreements fixed</a></li>
+            <li><a href="#e8"><span>08</span>Use it yourself</a></li>
+            <li><a href="#e9"><span>09</span>In your day-to-day design work</a></li>
+            <li><a href="#e10"><span>10</span>What's next</a></li>
+          </ol>
+          <p class="toc-meta">Part 1: <a href="research1.html">Visual patterns in web page generation</a>.<br />Part 2: <a href="research2.html">Cognitive load influence on page navigation</a>.</p>
+        </details>
+      </nav>
+
+      <article class="entries">
+
+        <!-- 01 -->
+        <section class="entry" id="e1" aria-labelledby="e1-title">
+          <div class="row">
+            <div class="main">
+              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">01</span><div><small>Entry 01</small><h2 id="e1-title">Context</h2></div></header>
+              <p class="rv">In Part 1 of this research I described a method to classify every element of a web page, and how to turn long pages into small templates that can be compared. The method worked. The labor behind it didn't scale: the second study took months, because a colleague and I drew and labeled every box on 30 pages by hand.</p>
+              <p class="rv">I ended that article saying I had built a tool that covered the easier part of the process, and that I still needed something that understood the method. This is the follow-up. <mark class="hl">The tool now drafts the labels, and I review them.</mark></p>
+              <p class="rv">Getting there meant answering two questions:</p>
+              <div class="pair">
+                <div class="qcard qcard--pink" data-reveal="lift" style="--i:0"><span class="qn" aria-hidden="true">Q1</span><p>How much of a page can be labeled before a person touches it?</p></div>
+                <div class="qcard qcard--blue" data-reveal="lift" style="--i:1"><span class="qn" aria-hidden="true">Q2</span><p>How do I know when those labels are wrong?</p></div>
+              </div>
+              <p class="rv">The first one is about building. The second one turned out to be the interesting part, and it's where an AI agent comes in.</p>
+            </div>
+            <aside class="mnote mnote--yellow rv">
+              <span class="k">New here?</span>
+              <p>You don't need Parts 1 and 2 to follow this one. Entry 02 is the recap. <a href="research1.html">Read Part 1 →</a></p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 02 -->
+        <section class="entry" id="e2" aria-labelledby="e2-title">
+          <div class="row">
+            <div class="main">
+              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">02</span><div><small>Entry 02 · Recap</small><h2 id="e2-title">One box, four labels</h2></div></header>
+              <p class="rv">Most tools for labeling images give each box one name. That breaks quickly on a web page. A blue rectangle that says “Find benefits” looks like text, works as a button and belongs to a banner. All three are true, and <mark class="hl">each one answers a different design question.</mark></p>
+              <p class="rv">So every element gets four labels:</p>
+              <div class="specimen specimen--pink" data-reveal="lift">
+                <header><h3>The four questions</h3><span>Form × Function × Component + Section</span></header>
+                <dl>
+                  <dt>Form</dt><dd>What does it look like? Text, an image, an icon or an empty space to fill in.</dd>
+                  <dt>Function</dt><dd>What does it do? A heading, a link, a button, a text input and so on.</dd>
+                  <dt>Component</dt><dd>What is it part of? A menu, a card, a carousel, a banner, or nothing in particular (Blank).</dd>
+                  <dt>Section</dt><dd>Where on the page is it? Header, footer, a column or a side panel.</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <figure class="fig wide ifig rv" id="cf-labels">
+              <div class="frame cf">
+                <div class="cf-bar">
+                  <span class="cf-label">Fig. 2 — Click any box</span>
+                </div>
+                <div class="cf-stage r3-stage"></div>
+              </div>
+              <div class="frame ifig-fallback">
+                <p>Interactive figure: the top of the USA.gov homepage with a clickable box on every element. For example, “Find benefits” is Typo, Button, Banner, Column 0. It needs JavaScript.</p>
+              </div>
+              <figcaption><b>Fig. 2</b><span>The top of USA.gov, with the labels I approved. Every figure on this page uses the same capture and real data from the tool.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 03 -->
+        <section class="entry" id="e3" aria-labelledby="e3-title">
+          <div class="row">
+            <div class="main">
+              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">03</span><div><small>Entry 03 · The tool</small><h2 id="e3-title">From a web address to a labeled page</h2></div></header>
+              <p class="rv">The original tool started from a screenshot. You drew each box, then picked its labels, so one box took at least five actions. But a web page isn't only a picture. The browser already knows where every element is, so <mark class="hl">why was I drawing boxes over something the computer could measure?</mark></p>
+              <p class="rv">The new version starts from the address instead:</p>
+              <div class="specimen specimen--cyan" data-reveal="lift">
+                <header><h3>What happens to a page</h3><span>4 steps</span></header>
+                <dl>
+                  <dt>Capture</dt><dd>A real browser opens the page and saves one full screenshot, plus the exact position of every visible element.</dd>
+                  <dt>Find the elements</dt><dd>The code behind a page is full of wrappers and duplicates. The tool cleans them up until there's one box per element.</dd>
+                  <dt>Suggest the labels</dt><dd>Clues in the code become labels. A heading tag is a Heading. A search form is a Search bar.</dd>
+                  <dt>Find the sections</dt><dd>The boxes are read as rows and columns, following the template rules from Part 1.</dd>
+                </dl>
+              </div>
+            </div>
+            <aside class="mnote mnote--pink rv">
+              <span class="k">House rule</span>
+              <p>A suggestion never replaces a label a person gave. Every label remembers where it came from: a person, the page's code or a rule.</p>
+            </aside>
+          </div>
+          <div class="row">
+            <figure class="fig wide ifig rv" id="cf-steps">
+              <div class="frame cf">
+                <div class="cf-bar">
+                  <span class="cf-label">Fig. 3 — USA.gov, step by step</span>
+                  <div class="cf-ctrls" role="group" aria-label="Views">
+                    <button class="cf-btn" type="button" data-step="0" aria-pressed="false">1 · Capture</button>
+                    <button class="cf-btn" type="button" data-step="1" aria-pressed="true">2 · Elements</button>
+                    <button class="cf-btn" type="button" data-step="2" aria-pressed="false">3 · Labels</button>
+                    <button class="cf-btn" type="button" data-step="3" aria-pressed="false">4 · Sections</button>
+                  </div>
+                </div>
+                <div class="cf-stage r3-stage"></div>
+              </div>
+              <div class="frame ifig-fallback">
+                <p>Interactive figure: USA.gov goes from a screenshot to 111 element boxes, then to labels, then to 12 template sections. It needs JavaScript.</p>
+              </div>
+              <figcaption><b>Fig. 3</b><span>The upper half of the page. The counts are for the whole page.</span></figcaption>
+            </figure>
+          </div>
+          <div class="row">
+            <div class="main">
+              <p class="rv">None of these steps uses AI. They are rules, written down in one readable file, so the same page always gives the same result and <mark class="hl">you can open the file and see why a label was suggested.</mark></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 -->
+        <section class="entry" id="e4" aria-labelledby="e4-title">
+          <div class="row">
+            <div class="main">
+              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">04</span><div><small>Entry 04 · The tool</small><h2 id="e4-title">You review, it drafts</h2></div></header>
+              <p class="rv">Suggestions arrive with dashed outlines, which means “nobody checked this yet”. Each label also shows how sure the tool is. Reviewing is three keys: accept, reject, or go to the next one.</p>
+              <p class="rv">The order matters more than the keys. The tool shows you <mark class="hl">the suggestion it's least sure about first</mark>, so the doubtful ones get your attention while it's fresh, and the obvious ones go quickly at the end.</p>
+              <p class="rv">Try it on ten real suggestions, and compare your answers with mine:</p>
+            </div>
+            <aside class="mnote mnote--cyan rv">
+              <span class="k">In the tool</span>
+              <p>To fix a label you press two keys: one for the question, one for the answer. <kbd>n</kbd> then <kbd>u</kbd> is Function, Button. They come from the label file, so if you change the labels, the shortcuts follow.</p>
+            </aside>
+          </div>
+          <div class="row">
+            <figure class="fig wide ifig rv" id="cf-review">
+              <div class="frame cf">
+                <div class="cf-bar">
+                  <span class="cf-label">Fig. 4 — Your turn to review</span>
+                </div>
+                <div class="cf-stage r3-stage"></div>
+              </div>
+              <div class="frame ifig-fallback">
+                <p>Interactive figure: review ten of the tool's suggestions on USA.gov by accepting, fixing or rejecting each one, then compare your answers with mine. It needs JavaScript.</p>
+              </div>
+              <figcaption><b>Fig. 4</b><span>Use the buttons, or click the panel and use the keys. Ten suggestions from the top of USA.gov, chosen for their variety.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 05 -->
+        <section class="entry" id="e5" aria-labelledby="e5-title">
+          <div class="row">
+            <div class="main">
+              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">05</span><div><small>Entry 05 · The agent</small><h2 id="e5-title">A second pair of eyes</h2></div></header>
+              <p class="rv">Now the second question. To know if the suggestions are any good, I need the right answers to compare them with, and the only way I had to get those was labeling pages by hand. That's the exact work I was trying to avoid.</p>
+              <p class="rv">I built this version of the tool with Claude, working as peer developers: I bring the method and make the decisions, and Claude writes the code, tests it and argues back when something doesn't hold. So I asked for one more thing: <mark class="hl">a separate agent whose only job is labeling pages, without seeing what the tool said.</mark></p>
+              <article class="defn defn--pink" data-reveal="lift" aria-labelledby="def1">
+                <div class="term"><h3 id="def1">Blind labeler</h3><i>noun · AI agent</i><span class="no">DEF. 01</span></div>
+                <p>An AI agent that labels a page from its screenshot alone. It works in its own folder, which has no page code and no suggestions in it, so it can't copy the tool's answers.</p>
+                <p class="see">See also: a second reader in a research study, who codes the same interview without seeing the first reader's notes.</p>
+              </article>
+              <p class="rv">It works because the two make different mistakes. The tool reads code and can't see. The agent sees and never reads the code. <mark class="hl">When they agree, they got there by different routes. When they disagree, I know exactly where to look.</mark></p>
+              <div class="sub-entry rv"><h3>Writing its instructions</h3></div>
+              <p class="rv">The agent is a text file. Most of the work was writing down decisions I used to make without noticing. A few lines from it:</p>
+              <div class="specimen specimen--yellow" data-reveal="lift">
+                <header><h3>From the agent's brief</h3><span>page-labeler.md</span></header>
+                <dl>
+                  <dt>What gets a box</dt><dd>“One box per element a person would point at.”</dd>
+                  <dt>Pictures</dt><dd>“A picture and its caption or title are <b>two</b> boxes, even when one link covers both.”</dd>
+                  <dt>Judgment</dt><dd>“Judge by what a visitor can see, not by guessing the HTML.”</dd>
+                  <dt>Doubt</dt><dd>“Add a short note only when you hesitated, saying between what.”</dd>
+                </dl>
+              </div>
+              <p class="rv">The process is close to how you'd brief a new person on the team. It looks at the whole page once, goes through it region by region, writes its labels, then checks its own boxes drawn over the page and fixes what's off.</p>
+            </div>
+            <aside class="mnote mnote--green rv">
+              <span class="k">Checking the blindfold</span>
+              <p>Afterwards, we went through everything the agent had opened, to confirm it never looked at the tool's answers.</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 06 -->
+        <section class="entry" id="e6" aria-labelledby="e6-title">
+          <div class="row">
+            <div class="main">
+              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">06</span><div><small>Entry 06 · Findings</small><h2 id="e6-title">Where they disagree</h2></div></header>
+              <p class="rv">Five pages were labeled by both: Amazon, HP, Netflix, the National Park Service and USA.gov. Here is one of them. “Find benefits” is my favorite example. In the code it's a link. On the screen, everyone would call it a button.</p>
+            </div>
+          </div>
+          <div class="row">
+            <figure class="fig wide ifig rv" id="cf-two">
+              <div class="frame cf">
+                <div class="cf-bar">
+                  <span class="cf-label">Fig. 5 — Two labelers, one page</span>
+                  <div class="cf-ctrls" role="group" aria-label="Views">
+                    <button class="cf-btn" type="button" data-who="tool" aria-pressed="false">The tool</button>
+                    <button class="cf-btn" type="button" data-who="agent" aria-pressed="false">The agent</button>
+                    <button class="cf-btn" type="button" data-who="both" aria-pressed="true">Where they differ</button>
+                  </div>
+                </div>
+                <div class="cf-stage r3-stage"></div>
+              </div>
+              <div class="frame ifig-fallback">
+                <p>Interactive figure: the tool's boxes and the agent's boxes on USA.gov, and the elements where their labels differ. The tool calls “Find benefits” a Link, the agent calls it a Button, and I agreed with the agent. It needs JavaScript.</p>
+              </div>
+              <figcaption><b>Fig. 5</b><span>The current tool and the blind agent on the same page. “My call” is the label I approved in the review.</span></figcaption>
+            </figure>
+          </div>
+          <div class="row">
+            <div class="main">
+              <p class="rv">I didn't go through hundreds of boxes one at a time. The differences were grouped into questions, so one answer settled every similar case. <mark class="hl">64 questions settled 612 decisions</mark>, plus 30 spot checks on boxes where both agreed, in case they were both wrong. Each question came with a recommendation, and I could overrule it for the group or for a single box.</p>
+            </div>
+          </div>
+          <div class="row">
+            <figure class="fig main rv">
+              <button type="button" class="fig-zoom">
+                <span class="frame">
+                  <span class="zoom-hint" aria-hidden="true">Click to zoom</span>
+                  <span class="sr-only">Enlarge figure: </span>
+                  <img src="../assets/images/cases/research3/review_question.jpg" alt="A review question asking whether three controls are a Dropdown or a Button, with a picture of each one and a menu to answer it separately" width="1504" height="816" loading="lazy" />
+                </span>
+              </button>
+              <figcaption><b>Fig. 6</b><span>One of the 64 questions: three controls, one decision.</span></figcaption>
+            </figure>
+          </div>
+          <div class="row">
+            <div class="main">
+              <p class="rv">This is how that first round ended:</p>
+              <div class="stats stats--grid">
+                <div class="stat stat--green" data-reveal="lift"><strong data-count="98" data-decimals="0" data-suffix="%">98%</strong><span>of the elements were found by the tool. The agent found 90%.</span></div>
+                <div class="stat stat--yellow" data-reveal="lift"><strong data-count="72" data-decimals="0" data-suffix="%">72%</strong><span>of the tool's boxes were worth keeping. For the agent, 95%.</span></div>
+                <div class="stat stat--cyan" data-reveal="lift"><strong data-count="98" data-decimals="0" data-suffix="%">98%</strong><span>of the tool's Form labels were right. Form is close to solved.</span></div>
+                <div class="stat stat--pink" data-reveal="lift"><strong data-count="53" data-decimals="0" data-suffix="%">53%</strong><span>of its Component labels were right. This is the hard one.</span></div>
+              </div>
+              <p class="rv">So the tool finds nearly everything, but it draws too much and it struggles to say what an element belongs to. <mark class="hl">The agent misses more, and understands more.</mark> They're good at opposite things.</p>
+            </div>
+            <aside class="mnote mnote--pink rv">
+              <span class="k">Read with care</span>
+              <p>I saw a recommendation for most questions, and they usually sided with the agent. I overruled 39 of 612. So treat the agent's numbers as its best case. And both labelers were built with the same AI, so they could share a mistake that neither one shows.</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 07 -->
+        <section class="entry" id="e7" aria-labelledby="e7-title">
+          <div class="row">
+            <div class="main">
+              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">07</span><div><small>Entry 07 · Results</small><h2 id="e7-title">What the disagreements fixed</h2></div></header>
+              <p class="rv">This is why I like working this way. The comparison didn't only give a score, it gave a to-do list. The biggest item was duplicates: the tool drew a box for a button and another for the text inside it. The rule became <mark class="hl">one box per element, the way a person would point at it.</mark></p>
+            </div>
+          </div>
+          <div class="row">
+            <figure class="fig main ifig rv" id="cf-onebox">
+              <div class="frame cf">
+                <div class="cf-bar">
+                  <span class="cf-label">Fig. 7 — USA.gov, before and after</span>
+                  <div class="cf-ctrls" role="group" aria-label="Views">
+                    <button class="cf-btn" type="button" data-when="before" aria-pressed="true">Before</button>
+                    <button class="cf-btn" type="button" data-when="after" aria-pressed="false">After</button>
+                  </div>
+                </div>
+                <div class="cf-stage r3-stage r3-stage--solo"></div>
+                <p class="cf-note" aria-live="polite"></p>
+              </div>
+              <div class="frame ifig-fallback">
+                <p>Interactive figure: the tool drew 145 boxes on USA.gov before the fix and 111 after it. My reviewed version has 109. It needs JavaScript.</p>
+              </div>
+              <figcaption><b>Fig. 7</b><span>The same page with the tool before and after the fix.</span></figcaption>
+            </figure>
+          </div>
+          <div class="row">
+            <div class="main">
+              <p class="rv">Then came template sections, and links in headers and footers, which now count as part of the menu. It's easy to fool yourself at this stage: if you fix the rules by looking at five pages, those five pages will look great. So every change was also <mark class="hl">tested on pages nobody had looked at before</mark>, labeled by the blind agent.</p>
+              <div class="jtable-wrap" data-reveal="lift">
+                <table class="jtable">
+                  <caption>Scores on new pages</caption>
+                  <thead>
+                    <tr><th scope="col">What got better</th><th scope="col" class="num">Before</th><th scope="col" class="num">After</th><th scope="col" class="num">New pages</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Boxes worth keeping</th><td class="num">82%</td><td class="num">90%</td><td class="num">1</td></tr>
+                    <tr><th scope="row">Right component</th><td class="num">49%</td><td class="num">60%</td><td class="num">3</td></tr>
+                    <tr><th scope="row">Right template section</th><td class="num">new</td><td class="num">83%</td><td class="num">6</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="rv">On the pages I used to write the rules, those numbers go up to 92%, 71% and 98%. I'm showing the lower ones because they're closer to what you'll get on your own pages.</p>
+            </div>
+            <aside class="mnote mnote--blue rv">
+              <span class="k">Small sample</span>
+              <p>These are a few pages, and the reference is the agent, not me. The section scores went from 69% on one site to 95% on another.</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 08 -->
+        <section class="entry" id="e8" aria-labelledby="e8-title">
+          <div class="row">
+            <div class="main">
+              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">08</span><div><small>Entry 08 · How to</small><h2 id="e8-title">Use it yourself</h2></div></header>
+              <p class="rv">The tool is open source and runs on your computer. Your captures stay there. You'll need a terminal for the setup, and after that it's a normal web app.</p>
+              <p class="rv">First, install <a href="https://git-scm.com/downloads" target="_blank" rel="noopener">Git</a>, <a href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noopener">uv</a> (it takes care of Python) and <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a> 20.19 or newer. Then, once:</p>
+              <pre class="r3-term rv" tabindex="0" aria-label="Setup commands"><code><i># get the tool</i>
+git clone https://github.com/brunomartignago/web_anatomy_annotation_tool.git
+cd web_anatomy_annotation_tool
+
+<i># build the web app</i>
+cd frontend
+npx pnpm install
+npx pnpm build
+
+<i># install the rest, and the browser it captures with</i>
+cd ../backend
+uv sync
+uv run playwright install chromium</code></pre>
+              <p class="rv">And for every new project:</p>
+              <pre class="r3-term rv" tabindex="0" aria-label="Commands to capture pages and open the tool"><code><i># capture one or more pages</i>
+uv run annotool capture https://www.usa.gov https://www.nps.gov --project demo
+
+<i># open them in your browser</i>
+uv run annotool serve --project demo</code></pre>
+              <div class="specimen specimen--green" data-reveal="lift">
+                <header><h3>In the app</h3><span>4 steps per page</span></header>
+                <dl class="r3-keys">
+                  <dt>1 · Suggest</dt><dd>Press the Suggest button. The dashed boxes appear.</dd>
+                  <dt>2 · Review</dt><dd><kbd>Tab</kbd> goes to the least sure suggestion. <kbd>Enter</kbd> accepts it, <kbd>Backspace</kbd> rejects it. Numbers <kbd>1</kbd> to <kbd>9</kbd> apply common combinations at once.</dd>
+                  <dt>3 · Add what's missing</dt><dd>Press <kbd>D</kbd> and draw. New boxes take the section they're in.</dd>
+                  <dt>4 · Keep going</dt><dd><kbd>]</kbd> opens the next page. Everything saves by itself, and <kbd>?</kbd> shows all the shortcuts.</dd>
+                </dl>
+              </div>
+              <div class="sub-entry rv"><h3>With the agent, if you use Claude Code</h3></div>
+              <p class="rv">The agent comes with the tool. This part does send the screenshot to Claude, so leave out anything confidential. Prepare a blind copy of a page, then open the project in Claude Code and ask for it by name:</p>
+              <pre class="r3-term rv" tabindex="0" aria-label="Commands to use the labeling agent"><code>uv run annotool agent prepare demo www_usa_gov --to agent-blind
+
+<i># then, in Claude Code</i>
+Use the page-labeler agent on data/projects/agent-blind/pages/www_usa_gov
+
+<i># compare both and get your own list of questions</i>
+uv run annotool review build demo</code></pre>
+            </div>
+            <aside class="mnote mnote--yellow rv">
+              <span class="k">Some sites say no</span>
+              <p>Many sites block automated browsers. The tool doesn't try to get around that. It marks the page as blocked, and you can open it yourself in assisted mode and capture it from there.</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 09 -->
+        <section class="entry" id="e9" aria-labelledby="e9-title">
+          <div class="row">
+            <div class="main">
+              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">09</span><div><small>Entry 09 · In practice</small><h2 id="e9-title">In your day-to-day design work</h2></div></header>
+              <p class="rv">You don't need to be doing research to get something out of this. These are some ways I'd use it in a product team:</p>
+              <div class="specimen specimen--pink" data-reveal="lift">
+                <header><h3>Where it fits</h3><span>5 uses</span></header>
+                <dl>
+                  <dt>Benchmarks</dt><dd>Capture the same page from five competitors. Instead of a board of screenshots and opinions, compare what each page is made of and where it puts it.</dd>
+                  <dt>Audits of your own pages</dt><dd>Count what's competing for attention on one page: how many headings, links and buttons, and in which sections.</dd>
+                  <dt>Before and after a redesign</dt><dd>Capture both versions. Did the page get simpler, or did the same number of elements move around?</dd>
+                  <dt>Design critiques</dt><dd>The four questions work without the tool. “What does it look like, what does it do, what is it part of?” gives a critique a shared starting point.</dd>
+                  <dt>Working with AI</dt><dd>Each page becomes a structured file. Give it to an AI assistant and it can reason about the layout from data, not from a guess about a picture.</dd>
+                </dl>
+              </div>
+              <p class="rv">One honest limit: today the result is one data file per page (JSON). Spreadsheet export and automatic templates aren't there yet, so for now comparing pages takes a script or an AI assistant.</p>
+            </div>
+            <aside class="mnote mnote--cyan rv">
+              <span class="k">Start small</span>
+              <p>Pick one page type and three sites. That's enough to see a pattern, and small enough to finish.</p>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 10 -->
+        <section class="entry" id="e10" aria-labelledby="e10-title">
+          <div class="row">
+            <div class="main">
+              <header class="entry-head rv"><span class="entry-num" aria-hidden="true">10</span><div><small>Entry 10</small><h2 id="e10-title">What's next</h2></div></header>
+              <p class="rv">This is a checkpoint, not a finished product. The tool is useful today, and it's still wrong in ways I can name. Component is the clearest one: in the body of a page, it mixes up cards, banners and lists, because the code rarely says which is which.</p>
+              <p class="rv">That's also where the agent is strongest, so the next steps are about <mark class="hl">letting each one do what it's good at</mark>: exports for spreadsheets, the summarized templates from Part 1 made automatically, and suggestions that learn from what you've already reviewed.</p>
+              <p class="rv">What I take from this chapter is less about the tool and more about how we got here. AI didn't replace the judgment in this research. It made me write that judgment down, and then it showed me every place where I hadn't.</p>
+              <blockquote class="pull rv"><p>Agreement was never the point. The disagreements told me what to fix.</p></blockquote>
+              <p class="rv">If you try it, tell me what it got wrong. The code, the label file and the agent's full instructions are on <a href="https://github.com/brunomartignago/web_anatomy_annotation_tool" target="_blank" rel="noopener">GitHub</a>, and suggestions for new labels are welcome even if you don't write code.</p>
+              <p class="sign-off rv">Thank you for reading</p>
+              <a class="next-back rv" href="research1.html"><span aria-hidden="true">←</span> Back to Part 1: Visual patterns in web page generation</a>
+              <a class="next" href="makekit.html" data-reveal="lift">
+                <span><small>Next case file · 04</small><strong>DDS v3 Make Kit</strong></span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+            <aside class="mnote mnote--green rv">
+              <span class="k">Thanks</span>
+              <p>Leonardo Souza, who labeled study 2 with me by hand, and Annamarie Huttunen, my research partner on Part 2.</p>
+            </aside>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+</body>
+</html>

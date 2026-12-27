@@ -29,6 +29,7 @@
 	<script src="js/anatomy.js" defer></script>
 	<script src="js/gaze.js" defer></script>
 	<script src="js/summary.js" defer></script>
+	<script src="js/draft.js" defer></script>
 
 	<!-- Page transitions: must run before first render, so no defer; wait for the tiles to be parsed -->
 	<link rel="expect" href="#other-projects" blocking="render" />
@@ -293,6 +294,47 @@
   	  </div>
     </div>
 
+    <div class="project reverse" data-reveal="project">
+      <div class="project-image project-slide">
+        <!-- js/draft.js animates this window; without JS the screenshot stays -->
+        <div class="summary" id="draft" role="img" aria-label="Animated diagram: the tool scans a web page and suggests a label for each element, then a person accepts, fixes or rejects each suggestion, least sure first">
+          <div class="viz" aria-hidden="true">
+            <div class="viz-bar">
+              <span class="viz-dots"><i style="--dot:#FD93E2"></i><i style="--dot:#FFF260"></i><i style="--dot:#60FFA2"></i></span>
+              <span class="viz-title">annotation-tool · part 3</span>
+              <span class="viz-chip" data-state="live">reviewing</span>
+            </div>
+            <div class="viz-body">
+              <img class="dr-static" src="assets/images/cases/research3/review_mode.jpg" alt="" loading="lazy">
+            </div>
+            <div class="viz-foot">
+              <span>the tool drafts</span>
+              <span>you review</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-content">
+
+      	 <div class="project-tags">
+	          <span class="tag tag-pink" style="--i:0">Design tooling</span>
+	          <span class="tag tag-green" style="--i:1">AI agents</span>
+	      </div>
+        <h3 class="project-title">
+          From hand-drawn boxes to a reviewed draft
+        </h3>
+
+        <p class="project-description">
+          I’ve turned the method into an open-source tool. It finds the elements on a web page and suggests what each one is, and you decide. An AI agent that labels pages on its own showed me where it was wrong.
+        </p>
+
+        <a href="pages/research3.html" class="card-cta" style=" font-size: 16px">
+          See how it works →
+        </a>
+  	  </div>
+    </div>
+
   </div>
 </section>
 
@@ -302,7 +344,7 @@
 
     <a href="pages/makekit.html" class="case-card" data-reveal="lift" style="--acc:#FFB37A;--acc-d:#9A4F1C;--i:0">
       <div class="cc-media" aria-hidden="true">
-        <span class="cc-file">Case file 03</span>
+        <span class="cc-file">Case file 04</span>
         <div class="cc-piece cc-main cc-router">
           <div class="cc-router-file"><span>guidelines/ROUTER.md</span><span>excerpt</span></div>
           <div class="cc-router-row"><span><mark>modal</mark>, dialog</span><i>→</i><code>modal.md</code></div>
@@ -327,7 +369,7 @@
 
     <a href="pages/aiorc.html" class="case-card cc-night" data-reveal="lift" style="--acc:#1E2A44;--acc-d:#2157A9;--grid:rgba(96,194,255,.14);--i:1">
       <div class="cc-media" aria-hidden="true">
-        <span class="cc-file">Case file 04</span>
+        <span class="cc-file">Case file 05</span>
         <div class="cc-piece cc-main">
           <img src="assets/images/tiles/aiorc-main.jpg" alt="" loading="lazy" width="1000" height="562">
           <video class="tile-video" data-src="assets/videos/previews/aiorc.mp4" muted loop playsinline preload="none"></video>
@@ -344,7 +386,7 @@
 
     <a href="pages/cockpit.html" class="case-card" data-reveal="lift" style="--acc:#60FFA2;--acc-d:#318D57;--i:0">
       <div class="cc-media" aria-hidden="true">
-        <span class="cc-file">Case file 05</span>
+        <span class="cc-file">Case file 06</span>
         <div class="cc-piece cc-main">
           <img src="assets/images/tiles/cockpit-main.jpg" alt="" loading="lazy" width="1000" height="562">
           <video class="tile-video" data-src="assets/videos/previews/cockpit.mp4" muted loop playsinline preload="none"></video>
@@ -362,7 +404,7 @@
     <!-- No case page yet: an article, not a link. Swap to <a href="pages/govhub.html" class="case-card"> once the page exists. -->
     <article class="case-card is-soon" data-reveal="lift" style="--acc:#FFF260;--acc-d:#A9A03E;--i:1">
       <div class="cc-media" aria-hidden="true">
-        <span class="cc-file">Case file 06</span>
+        <span class="cc-file">Case file 07</span>
         <div class="cc-piece cc-main cc-hourglass">
           <div class="cc-hg-bar"><span>Intel &amp; Analysis</span><span>overview</span></div>
           <svg viewBox="0 0 400 200" class="cc-hg">
